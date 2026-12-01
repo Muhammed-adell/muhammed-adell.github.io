@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Templates · Mohamed Adel</title>
+<meta name="description" content="Excel and Google Sheets templates for small businesses, built by a finance professional who runs accounts payable for 16 hotels.">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.promo{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;padding:16px 20px;background:var(--accent-tint)}
+.promo .code{font-family:var(--mono);font-size:20px;font-weight:500;color:var(--accent);letter-spacing:.06em}
+.products{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:28px}
+.product{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.product img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-bottom:1px solid var(--border);background:var(--surface)}
+.product .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.product h3{font-size:18px}
+.product p{color:var(--muted);font-size:15px;margin:0;flex:1}
+.product ul{margin:0;padding-inline-start:18px;font-size:14px;color:var(--muted)}
+.price{display:flex;align-items:baseline;gap:10px;font-family:var(--mono)}
+.price .now{font-size:24px;font-weight:500}
+.price .was{text-decoration:line-through;color:var(--muted);font-size:15px}
+.badge{font-family:var(--mono);font-size:12px;font-weight:500;padding:3px 9px;border-radius:6px;background:var(--alert-tint);color:var(--alert);align-self:flex-start}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mark" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#1C1F23"/><g fill="none" stroke="#FAFAF7" stroke-width="4" stroke-linecap="square"><polyline points="11,35 11,14 19,26 27,14 27,35"/><polyline points="32,35 38.5,14 45,35"/><line x1="34.6" y1="28" x2="42.4" y2="28"/></g><polyline points="36,46 42,52 54,36" fill="none" stroke="#2E9B63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Mohamed Adel, home"><svg><use href="#mark"/></svg><div><b>Mohamed Adel</b><span>FINANCEOPS AI</span></div></a>
+    <ul>
+      <li><a href="index.html#work" data-i18n="nav.work">Work</a></li>
+      <li><a href="templates.html" data-i18n="nav.templates">Templates</a></li>
+      <li><a href="assistant.html" data-i18n="nav.assistant">AI Assistant</a></li>
+      <li class="keep"><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
+      <li class="keep"><button type="button" id="lang-toggle" class="lang-btn">عربي</button></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<header class="case-head" style="padding-top:56px">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="tpl.eyebrow">✓ Ready-to-use templates</p>
+    <h1 data-i18n="tpl.h1">Spreadsheets that do the bookkeeping for you</h1>
+    <p class="lead" data-i18n="tpl.lead">Excel and Google Sheets templates for small businesses, built by a finance professional who runs accounts payable for 16 hotels. No macros, no subscriptions: download once and use every month.</p>
+  </div>
+</header>
+
+<section style="padding-top:0;border-top:0">
+  <div class="wrap">
+    <div class="promo" id="promo">
+      <div><p class="eyebrow" data-i18n="tpl.promoEye">Launch offer</p><p style="margin:4px 0 0" data-i18n="tpl.promoTxt">30% off every template until 15 December. The code is applied automatically when you click Buy.</p></div>
+      <span class="code">LAUNCH30</span>
+    </div>
+    <div class="products" id="products"></div>
+    <div class="note" style="margin-top:36px;max-width:760px"><p style="margin:0" data-i18n="tpl.note"><b>Why these are different:</b> I build tools like these for my own work every month, so the formulas follow real accounting logic. Every template comes with a Start Here sheet and I answer questions by email.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mohamed Adel · FinanceOps AI</span>
+    <span class="mono" data-i18n="tpl.secure">Secure checkout by Gumroad</span>
+  </div>
+</footer>
+
+<script src="js/i18n-ar.js"></script>
+<script src="js/i18n.js"></script>
+<script>
+(function(){
+  var CODE = 'LAUNCH30', PROMO_END = new Date('2026-12-16T08:00:00Z'), OFF = 0.30;
+  var promoOn = new Date() < PROMO_END;
+  var BASE = 'https://muhammedadell.gumroad.com/l/';
+  var P = [
+    { en:{name:'Small Business Starter Kit', desc:'The finance tracker and the leave & attendance tracker together. Save $5.', link:'pauxcu', cover:'https://public-files.gumroad.com/7ejlak4xin73eomfutjlndugouit'},
+      ar:null, price:19, badge:['Best value','الأوفر'],
+      bullets:[['Profit & loss, expenses, unpaid invoices','الأرباح والخسائر والمصروفات والفواتير غير المدفوعة'],['Leave, balances, attendance, overtime','الإجازات والأرصدة والحضور والإضافي'],['Excel + Google Sheets','Excel وجوجل شيتس']] },
+    { en:{name:'Small Business Finance Tracker', desc:'Log every sale and cost; profit & loss, margin and charts update themselves.', link:'gvcuzt', cover:'https://public-files.gumroad.com/loaywz632nv735pzbdfilljuzw0v'},
+      ar:{name:'شيت متابعة المصروفات والإيرادات والأرباح', desc:'سجّل المبيعات والمصروفات، وتُحسب الأرباح ونسبة الربح والرسوم البيانية تلقائيًا.', link:'zlgioc', cover:'https://public-files.gumroad.com/s8zzwjn86o2qsplme0t4ojzw4x9q'},
+      price:9, badge:null,
+      bullets:[['12-month profit & loss with margin','أرباح وخسائر 12 شهرًا مع نسبة الربح'],['Unpaid invoice tracking','متابعة الفواتير غير المدفوعة'],['Ready in 5 minutes','جاهز في 5 دقائق']] },
+    { en:{name:'Employee Leave & Attendance Tracker', desc:'Leave requests, balances, calendar and attendance for up to 50 staff. Weekends and public holidays handled.', link:'jnmvaq', cover:'https://public-files.gumroad.com/mv9kamgzsudyoxzq311jeu50lkxm'},
+      ar:{name:'شيت متابعة الإجازات والحضور والانصراف', desc:'طلبات الإجازات والأرصدة والتقويم والحضور لما يصل إلى 50 موظفًا، مع احتساب العطلات الرسمية.', link:'ikckw', cover:'https://public-files.gumroad.com/gdl9o4gda1np5dynbyygytalye47'},
+      price:15, badge:null,
+      bullets:[['Automatic working days and balances','أيام العمل والأرصدة تلقائيًا'],['Attendance, overtime and late check-ins','الحضور والإضافي والتأخير'],['Who is out today dashboard','لوحة بمن في إجازة اليوم']] }
+  ];
+  function money(x){ return '$' + (Math.round(x*100)/100).toFixed(x % 1 ? 2 : 0); }
+  function render(){
+    var ar = window.LANG === 'ar';
+    document.getElementById('promo').style.display = promoOn ? 'flex' : 'none';
+    document.getElementById('products').innerHTML = P.map(function(p){
+      var v = (ar && p.ar) ? p.ar : p.en;
+      var href = BASE + v.link + (promoOn ? '/' + CODE : '');
+      var now = promoOn ? p.price * (1 - OFF) : p.price;
+      return '<div class="card product"><img src="'+v.cover+'" alt="'+v.name+'" loading="lazy"><div class="body">'+
+        (p.badge ? '<span class="badge">'+L(p.badge[0],p.badge[1])+'</span>' : '')+
+        '<h3>'+v.name+'</h3><p>'+v.desc+'</p><ul>'+p.bullets.map(function(b){return '<li>'+L(b[0],b[1])+'</li>';}).join('')+'</ul>'+
+        '<div class="price"><span class="now">'+money(now)+'</span>'+(promoOn ? '<span class="was">'+money(p.price)+'</span>' : '')+'</div>'+
+        '<a class="btn primary" style="text-align:center" href="'+href+'" target="_blank" rel="noopener">'+L('Buy on Gumroad','اشترِ عبر Gumroad')+'</a>'+
+        (ar && !p.ar ? '<p class="small" style="flex:0">'+L('','الملفات بالإنجليزية')+'</p>' : '')+
+        '</div></div>';
+    }).join('');
+  }
+  render();
+  document.addEventListener('langchange', render);
+})();
+</script>
+</body>
+</html>

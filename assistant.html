@@ -7,7 +7,7 @@
 <meta name="description" content="An AI assistant concept for accounts payable: supplier debt analysis, duplicate invoice detection, aging and an AI-written brief. Rules calculate, AI explains.">
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <style>
 .kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
@@ -22,12 +22,12 @@
 .bar .fill{height:100%;background:var(--text)}
 .bar .fill.late{background:var(--alert)}
 .bar .fill.ok{background:var(--accent)}
-.bar .amt{text-align:right}
+.bar .amt{text-align:end}
 @media (max-width:560px){.bar{grid-template-columns:80px 1fr;}.bar .amt{grid-column:2;text-align:left;font-size:12px}}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
-.tbl th,.tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+.tbl th,.tbl td{text-align:start;padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:top}
 .tbl th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
-.tbl td.n,.tbl th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tbl td.n,.tbl th.n{text-align:end;font-family:var(--mono);font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
 #dups,#sups,#dq{min-width:600px}
 #dups td.mono{white-space:nowrap}
@@ -40,7 +40,9 @@
 .runbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .runbar label.btn{cursor:pointer}
 #results{display:none}
-.brief ol{padding-left:20px;margin:0}
+.brief ol{padding-inline-start:20px;padding-left:0;margin:0}
+html[dir="rtl"] .kpi .lbl,html[dir="rtl"] .tag{letter-spacing:0;text-transform:none}
+html[dir="rtl"] .tbl td.n,html[dir="rtl"] .tbl th.n,html[dir="rtl"] .bar .amt{direction:ltr;text-align:left}
 .brief li{margin:10px 0}
 .tag{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 </style>
@@ -55,10 +57,11 @@
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Mohamed Adel, home"><svg><use href="#mark"/></svg><div><b>Mohamed Adel</b><span>FINANCEOPS AI</span></div></a>
     <ul>
-      <li><a href="index.html#work">Work</a></li>
-      <li><a href="assistant.html">AI Assistant</a></li>
-      <li><a href="index.html#about">About</a></li>
-      <li class="keep"><a href="index.html#contact">Contact</a></li>
+      <li><a href="index.html#work" data-i18n="nav.work">Work</a></li>
+      <li><a href="assistant.html" data-i18n="nav.assistant">AI Assistant</a></li>
+      <li><a href="index.html#about" data-i18n="nav.about">About</a></li>
+      <li class="keep"><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
+      <li class="keep"><button type="button" id="lang-toggle" class="lang-btn">عربي</button></li>
     </ul>
   </div>
 </nav>
@@ -66,23 +69,23 @@
 <main>
 <header class="case-head" style="padding-top:56px">
   <div class="wrap">
-    <p class="eyebrow">✓ Practical AI use case</p>
-    <h1>FinanceOps AI Assistant</h1>
-    <p class="lead">Upload an accounts-payable open-items report. Rules find the duplicates, the overdue balances and the data errors. AI explains what matters and what to do next.</p>
-    <div class="chips" style="margin-top:18px"><span class="chip ok">✓ Working demo</span><span class="chip pend">Supplier debt</span><span class="chip pend">Duplicate invoices</span><span class="chip pend">Aging</span><span class="chip pend">AI brief</span></div>
+    <p class="eyebrow" data-i18n="as.eyebrow">✓ Practical AI use case</p>
+    <h1 data-i18n="as.h1">FinanceOps AI Assistant</h1>
+    <p class="lead" data-i18n="as.lead">Upload an accounts-payable open-items report. Rules find the duplicates, the overdue balances and the data errors. AI explains what matters and what to do next.</p>
+    <div class="chips" style="margin-top:18px" data-i18n="as.chips"><span class="chip ok">✓ Working demo</span><span class="chip pend">Supplier debt</span><span class="chip pend">Duplicate invoices</span><span class="chip pend">Aging</span><span class="chip pend">AI brief</span></div>
   </div>
 </header>
 
 <section>
   <div class="wrap">
     <p class="ref">01 /</p>
-    <h2>Rules calculate. AI explains.</h2>
-    <p class="muted" style="max-width:700px">Numbers must be exact, so every figure comes from fixed rules that give the same answer every time. The AI never does the arithmetic. It reads the results, ranks what matters and writes the brief.</p>
+    <h2 data-i18n="as.s1h">Rules calculate. AI explains.</h2>
+    <p class="muted" style="max-width:700px" data-i18n="as.s1p">Numbers must be exact, so every figure comes from fixed rules that give the same answer every time. The AI never does the arithmetic. It reads the results, ranks what matters and writes the brief.</p>
     <div class="arch" style="margin-top:24px">
-      <div class="card"><p class="ref">A /</p><h3>AP report</h3><p>Open invoices exported from any ERP: supplier, invoice number, dates, amount.</p></div>
-      <div class="card"><p class="ref">B /</p><h3>Rules engine</h3><p>Aging, supplier balances, three-tier duplicate check, data-quality checks.</p></div>
-      <div class="card ai"><p class="ref">C /</p><h3>Claude</h3><p>Reads the results, picks the five findings that matter, suggests actions.</p></div>
-      <div class="card"><p class="ref">D /</p><h3>Outputs</h3><p>Excel workbook for the team, one-page brief for the manager.</p></div>
+      <div class="card"><p class="ref">A /</p><h3 data-i18n="as.a.h">AP report</h3><p data-i18n="as.a.p">Open invoices exported from any ERP: supplier, invoice number, dates, amount.</p></div>
+      <div class="card"><p class="ref">B /</p><h3 data-i18n="as.b.h">Rules engine</h3><p data-i18n="as.b.p">Aging, supplier balances, three-tier duplicate check, data-quality checks.</p></div>
+      <div class="card ai"><p class="ref">C /</p><h3 data-i18n="as.c.h">Claude</h3><p data-i18n="as.c.p">Reads the results, picks the five findings that matter, suggests actions.</p></div>
+      <div class="card"><p class="ref">D /</p><h3 data-i18n="as.d.h">Outputs</h3><p data-i18n="as.d.p">Excel workbook for the team, one-page brief for the manager.</p></div>
     </div>
   </div>
 </section>
@@ -90,30 +93,30 @@
 <section id="demo">
   <div class="wrap">
     <p class="ref">02 /</p>
-    <h2>Try it</h2>
-    <p class="muted" style="max-width:700px">Run it on a fictional hotel group's AP list (22 suppliers, 5 hotels, 284 lines), or on your own CSV. Your file is processed only in your browser and never uploaded.</p>
+    <h2 data-i18n="as.s2h">Try it</h2>
+    <p class="muted" style="max-width:700px" data-i18n="as.s2p">Run it on a fictional hotel group's AP list (22 suppliers, 5 hotels, 284 lines), or on your own CSV. Your file is processed only in your browser and never uploaded.</p>
     <div class="runbar" style="margin-top:20px">
-      <button class="btn primary" id="run-sample" type="button" style="border:0;cursor:pointer">Run on sample data</button>
-      <label class="btn secondary" for="file">Use my own CSV</label>
+      <button class="btn primary" id="run-sample" type="button" style="border:0;cursor:pointer" data-i18n="as.run">Run on sample data</button>
+      <label class="btn secondary" for="file" data-i18n="as.own">Use my own CSV</label>
       <input type="file" id="file" accept=".csv,text/csv" style="display:none">
-      <a class="small" href="assets/sample-ap-open-items.csv" download>Download sample / template CSV</a>
+      <a class="small" href="assets/sample-ap-open-items.csv" download data-i18n="as.dl">Download sample / template CSV</a>
     </div>
-    <p class="small muted" id="status" style="margin-top:12px">Required columns: supplier_id, supplier_name, invoice_no, invoice_date, amount. Optional: due_date, entity, doc_type, currency, description.</p>
+    <p class="small muted" id="status" style="margin-top:12px" data-i18n="as.cols">Required columns: supplier_id, supplier_name, invoice_no, invoice_date, amount. Optional: due_date, entity, doc_type, currency, description.</p>
 
     <div id="results">
       <div style="margin-top:36px"><p class="tag" id="asof"></p></div>
       <div class="kpis" id="kpis" style="margin-top:12px"></div>
 
       <div class="grid g2" style="margin-top:28px;align-items:start">
-        <div class="card"><h3>Aging by days overdue</h3><div class="bars" id="aging" style="margin-top:14px"></div></div>
-        <div class="card"><h3>By hotel</h3><div class="scroll"><table class="tbl" id="entities" style="margin-top:8px"></table></div></div>
+        <div class="card"><h3 data-i18n="as.agingH">Aging by days overdue</h3><div class="bars" id="aging" style="margin-top:14px"></div></div>
+        <div class="card"><h3 data-i18n="as.hotelH">By hotel</h3><div class="scroll"><table class="tbl" id="entities" style="margin-top:8px"></table></div></div>
       </div>
 
-      <div class="card" style="margin-top:16px"><h3>Possible duplicate invoices</h3><p class="small muted" style="margin:0">Exact: same supplier, number and amount. Likely: same supplier and amount, number written differently. Possible: same supplier and amount within 14 days.</p><div class="scroll"><table class="tbl" id="dups" style="margin-top:8px"></table></div></div>
+      <div class="card" style="margin-top:16px"><h3 data-i18n="as.dupH">Possible duplicate invoices</h3><p class="small muted" style="margin:0" data-i18n="as.dupP">Exact: same supplier, number and amount. Likely: same supplier and amount, number written differently. Possible: same supplier and amount within 14 days.</p><div class="scroll"><table class="tbl" id="dups" style="margin-top:8px"></table></div></div>
 
-      <div class="card" style="margin-top:16px"><h3>Top suppliers by balance</h3><div class="scroll"><table class="tbl" id="sups" style="margin-top:8px"></table></div></div>
+      <div class="card" style="margin-top:16px"><h3 data-i18n="as.supH">Top suppliers by balance</h3><div class="scroll"><table class="tbl" id="sups" style="margin-top:8px"></table></div></div>
 
-      <div class="card" style="margin-top:16px"><h3>Data quality</h3><div class="scroll"><table class="tbl" id="dq" style="margin-top:8px"></table></div></div>
+      <div class="card" style="margin-top:16px"><h3 data-i18n="as.dqH">Data quality</h3><div class="scroll"><table class="tbl" id="dq" style="margin-top:8px"></table></div></div>
 
       <div class="card brief" id="brief" style="margin-top:16px;border:2px solid var(--accent)"></div>
     </div>
@@ -123,13 +126,13 @@
 <section>
   <div class="wrap">
     <p class="ref">03 /</p>
-    <h2>Why it matters in AP</h2>
+    <h2 data-i18n="as.s3h">Why it matters in AP</h2>
     <div class="grid g3" style="margin-top:20px">
-      <div class="card"><h3>Duplicates slip past text checks</h3><p class="muted small" style="margin:0">"INV-1061" and "1061" are different text but the same invoice. Normalising the number catches what an exact-match check misses.</p></div>
-      <div class="card"><h3>Old items are a signal</h3><p class="muted small" style="margin:0">Invoices open for 90+ days are often disputed, unapproved or already paid but not matched. Each one needs a reason.</p></div>
-      <div class="card"><h3>Managers need a page, not a ledger</h3><p class="muted small" style="margin:0">The team works the Excel list; the manager reads five findings and five actions.</p></div>
+      <div class="card"><h3 data-i18n="as.w1h">Duplicates slip past text checks</h3><p class="muted small" style="margin:0" data-i18n="as.w1p">"INV-1061" and "1061" are different text but the same invoice. Normalising the number catches what an exact-match check misses.</p></div>
+      <div class="card"><h3 data-i18n="as.w2h">Old items are a signal</h3><p class="muted small" style="margin:0" data-i18n="as.w2p">Invoices open for 90+ days are often disputed, unapproved or already paid but not matched. Each one needs a reason.</p></div>
+      <div class="card"><h3 data-i18n="as.w3h">Managers need a page, not a ledger</h3><p class="muted small" style="margin:0" data-i18n="as.w3p">The team works the Excel list; the manager reads five findings and five actions.</p></div>
     </div>
-    <div class="note" style="margin-top:24px;max-width:760px"><p style="margin:0"><b>Behind the demo:</b> the full assistant is a Claude Skill (<span class="mono">financeops-assistant</span>). In Claude, I upload an AP export; it runs the same rules in Python, then writes the brief and builds the Excel workbook. This page runs the rules only, in your browser. The brief shown for the sample data was written by Claude from these exact results.</p></div>
+    <div class="note" style="margin-top:24px;max-width:760px"><p style="margin:0" data-i18n="as.behind"><b>Behind the demo:</b> the full assistant is a Claude Skill (<span class="mono">financeops-assistant</span>). In Claude, I upload an AP export; it runs the same rules in Python, then writes the brief and builds the Excel workbook. This page runs the rules only, in your browser. The brief shown for the sample data was written by Claude from these exact results.</p></div>
   </div>
 </section>
 </main>
@@ -137,12 +140,14 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Mohamed Adel · FinanceOps AI</span>
-    <span class="mono">All demo data is fictional</span>
+    <span class="mono" data-i18n="footer.fictional">All demo data is fictional</span>
   </div>
 </footer>
 
 <script src="js/sample-ap.js"></script>
 <script src="js/ap-engine.js"></script>
+<script src="js/i18n-ar.js"></script>
+<script src="js/i18n.js"></script>
 <script>
 (function(){
   var fmt = new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
@@ -150,6 +155,16 @@
   function pct(x){ return (x*100).toFixed(1)+'%'; }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function dstr(d){ if(!d) return '—'; function p(n){return (n<10?'0':'')+n;} return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+  var AGING_AR = {'Not yet due':'لم تستحق بعد','1–30':'1–30','31–60':'31–60','61–90':'61–90','91–180':'91–180','180+':'180+'};
+  var TIER_AR = {Exact:'مطابق', Likely:'مرجّح', Possible:'محتمل'};
+  var DQ_AR = {
+    'Missing invoice number':'رقم الفاتورة مفقود',
+    'Invoice dated after the report date':'تاريخ الفاتورة بعد تاريخ التقرير',
+    'Missing or unreadable invoice date':'تاريخ الفاتورة مفقود أو غير مقروء',
+    'Negative amount on a document not marked as credit note':'مبلغ سالب على مستند غير مسجل كإشعار دائن',
+    'No due date: 30 days assumed':'لا يوجد تاريخ استحقاق: تم افتراض 30 يومًا',
+    'Invoice number has extra spaces':'رقم الفاتورة به مسافات زائدة'
+  };
   var SAMPLE_BRIEF = [
     '<p class="tag">AI brief · written by Claude from the results above</p>',
     '<h3 style="margin-top:6px">Five findings</h3><ol>',
@@ -165,46 +180,65 @@
     '<li>Ask Papyrus Printing to refund EGP 47,230 or offset it against new invoices.</li>',
     '<li>Make invoice number mandatory and trim spaces at entry.</li></ol>'
   ].join('');
+  var SAMPLE_BRIEF_AR = [
+    '<p class="tag">تقرير الذكاء الاصطناعي · كتبه Claude من النتائج أعلاه</p>',
+    '<h3 style="margin-top:6px">خمس ملاحظات</h3><ol>',
+    '<li><b>353,612 جنيه معرّضة للخطر من 9 حالات تكرار محتملة.</b> خمس منها تكرار مطابق تمامًا. والحالتان "المرجّحتان" (INV-1061 مقابل 1061، و INV1121 مقابل INV-1121) من النوع الذي يفوته الفحص النصي في نظام ERP.</li>',
+    '<li><b>57% من إجمالي الرصيد متأخر.</b> 2.69 مليون جنيه متأخرة أكثر من 90 يومًا، منها 0.39 مليون أكثر من 180 يومًا. البنود بهذا القِدم غالبًا عليها خلاف، أو لم تُعتمد، أو دُفعت ولم تُطابق.</li>',
+    '<li><b>نصف الرصيد لدى خمسة موردين.</b> Coral Coast Seafood وحده يمثل 14.5% من الإجمالي، منها 1.03 مليون جنيه متأخرة، وأقدم بند لديه متأخر 198 يومًا.</li>',
+    '<li><b>مورد واحد مدين لنا.</b> Papyrus Printing لديه رصيد مدين 47,230 جنيه بعد إشعار دائن بقيمة 95,000.</li>',
+    '<li><b>ثلاثة أخطاء إدخال:</b> فاتورة Falcon Transport بدون رقم، وفاتورة Golden Crust بتاريخ بعد تاريخ التقرير، ورقم فاتورة به مسافة زائدة في آخره.</li></ol>',
+    '<h3 style="margin-top:18px">الإجراءات المقترحة</h3><ol>',
+    '<li>إيقاف الفواتير التسع المعلَّمة من دفعة السداد القادمة حتى يتم تأكيد كل منها.</li>',
+    '<li>طلب كشوف حساب من Coral Coast Seafood و Desert Gas Supply ومطابقتها أولًا.</li>',
+    '<li>تحديد مسؤول وكود سبب لكل بند متأخر أكثر من 90 يومًا هذا الأسبوع.</li>',
+    '<li>مطالبة Papyrus Printing برد 47,230 جنيه أو خصمها من الفواتير الجديدة.</li>',
+    '<li>جعل رقم الفاتورة إلزاميًا وحذف المسافات الزائدة عند الإدخال.</li></ol>'
+  ].join('');
 
-  function render(R, isSample){
+  var last = null;
+  function render(R, isSample, scroll){
+    last = {R:R, isSample:isSample};
     document.getElementById('results').style.display='block';
-    document.getElementById('asof').textContent = 'Report date '+dstr(R.asOf)+' · '+R.rows+' lines · amounts in report currency';
+    document.getElementById('asof').textContent = L('Report date '+dstr(R.asOf)+' · '+R.rows+' lines · amounts in report currency', 'تاريخ التقرير ⁦'+dstr(R.asOf)+'⁩ · '+R.rows+' سطرًا · المبالغ بعملة التقرير');
     var k = R.kpi;
     document.getElementById('kpis').innerHTML = [
-      ['Open payable', fmt.format(k.total), k.suppliers+' suppliers · '+k.invoices+' invoices', ''],
-      ['Overdue', pct(k.overduePct), fmt.format(k.overdue)+' past due', ''],
-      ['Over 90 days', fmt.format(k.over90), 'needs an owner and a reason', 'alert'],
-      ['Possible duplicates', String(k.dupGroups), fmt.format(k.dupExposure)+' at risk', 'alert'],
-      ['Top-5 share', pct(k.top5Share), 'of total balance', '']
+      [L('Open payable','الرصيد المفتوح'), fmt.format(k.total), L(k.suppliers+' suppliers · '+k.invoices+' invoices', k.suppliers+' موردًا · '+k.invoices+' فاتورة'), ''],
+      [L('Overdue','المتأخر'), pct(k.overduePct), L(fmt.format(k.overdue)+' past due', fmt.format(k.overdue)+' تجاوزت الاستحقاق'), ''],
+      [L('Over 90 days','أكثر من 90 يومًا'), fmt.format(k.over90), L('needs an owner and a reason','تحتاج مسؤولًا وسببًا'), 'alert'],
+      [L('Possible duplicates','تكرار محتمل'), String(k.dupGroups), L(fmt.format(k.dupExposure)+' at risk', fmt.format(k.dupExposure)+' معرّضة للخطر'), 'alert'],
+      [L('Top-5 share','حصة أكبر 5'), pct(k.top5Share), L('of total balance','من إجمالي الرصيد'), '']
     ].map(function(x){ return '<div class="kpi '+x[3]+'"><span class="lbl">'+x[0]+'</span><span class="num">'+x[1]+'</span><span class="sub">'+x[2]+'</span></div>'; }).join('');
 
     var max = Math.max.apply(null, R.aging.map(function(a){return a.amount;}).concat([1]));
     document.getElementById('aging').innerHTML = R.aging.map(function(a,i){
       var cls = i===0 ? 'ok' : (i>=4 ? 'late' : '');
-      return '<div class="bar"><span>'+a.name+'</span><div class="track"><div class="fill '+cls+'" style="width:'+Math.max(0,a.amount/max*100)+'%"></div></div><span class="amt num">'+fmt.format(a.amount)+' · '+a.count+'</span></div>';
+      return '<div class="bar"><span>'+L(a.name, AGING_AR[a.name])+'</span><div class="track"><div class="fill '+cls+'" style="width:'+Math.max(0,a.amount/max*100)+'%"></div></div><span class="amt num">'+fmt.format(a.amount)+' · '+a.count+'</span></div>';
     }).join('');
 
-    document.getElementById('entities').innerHTML = '<tr><th>Hotel</th><th class="n">Balance</th><th class="n">Overdue</th></tr>' +
+    document.getElementById('entities').innerHTML = '<tr><th>'+L('Hotel','الفندق')+'</th><th class="n">'+L('Balance','الرصيد')+'</th><th class="n">'+L('Overdue','المتأخر')+'</th></tr>' +
       R.entities.map(function(e){ return '<tr><td>'+esc(e.name)+'</td><td class="n">'+fmt.format(e.balance)+'</td><td class="n">'+fmt.format(e.overdue)+'</td></tr>'; }).join('');
 
     var tierChip = {Exact:'var',Likely:'var',Possible:'pend'};
-    document.getElementById('dups').innerHTML = '<tr><th>Tier</th><th>Supplier</th><th>Invoice numbers</th><th>Dates</th><th class="n">Amount</th></tr>' +
+    document.getElementById('dups').innerHTML = '<tr><th>'+L('Tier','المستوى')+'</th><th>'+L('Supplier','المورد')+'</th><th>'+L('Invoice numbers','أرقام الفواتير')+'</th><th>'+L('Dates','التواريخ')+'</th><th class="n">'+L('Amount','المبلغ')+'</th></tr>' +
       (R.duplicates.length ? R.duplicates.map(function(g){
-        return '<tr><td><span class="chip '+tierChip[g.tier]+'">'+(g.tier==='Possible'?'○ ':'△ ')+g.tier+'</span></td><td>'+esc(g.items[0].supplier_name)+'</td><td class="mono">'+
-          g.items.map(function(x){return '“'+esc(x.invoice_no)+'”';}).join(' / ')+'</td><td class="mono">'+g.items.map(function(x){return dstr(x.invoice_date);}).join(' / ')+'</td><td class="n">'+fmt2.format(g.items[0].amount)+'</td></tr>';
-      }).join('') : '<tr><td colspan="5"><span class="chip ok">✓ None found</span></td></tr>');
+        return '<tr><td><span class="chip '+tierChip[g.tier]+'">'+(g.tier==='Possible'?'○ ':'△ ')+L(g.tier, TIER_AR[g.tier])+'</span></td><td>'+esc(g.items[0].supplier_name)+'</td><td class="mono" dir="ltr">'+
+          g.items.map(function(x){return '“'+esc(x.invoice_no)+'”';}).join(' / ')+'</td><td class="mono" dir="ltr">'+g.items.map(function(x){return dstr(x.invoice_date);}).join(' / ')+'</td><td class="n">'+fmt2.format(g.items[0].amount)+'</td></tr>';
+      }).join('') : '<tr><td colspan="5"><span class="chip ok">'+L('✓ None found','✓ لا يوجد')+'</span></td></tr>');
 
-    document.getElementById('sups').innerHTML = '<tr><th>Supplier</th><th class="n">Balance</th><th class="n">Share</th><th class="n">Overdue</th><th class="n">Oldest (days)</th></tr>' +
+    document.getElementById('sups').innerHTML = '<tr><th>'+L('Supplier','المورد')+'</th><th class="n">'+L('Balance','الرصيد')+'</th><th class="n">'+L('Share','الحصة')+'</th><th class="n">'+L('Overdue','المتأخر')+'</th><th class="n">'+L('Oldest (days)','الأقدم (أيام)')+'</th></tr>' +
       R.suppliers.slice(0,8).map(function(s){ return '<tr><td>'+esc(s.name)+'</td><td class="n">'+fmt.format(s.balance)+'</td><td class="n">'+pct(s.share)+'</td><td class="n">'+fmt.format(s.overdue)+'</td><td class="n">'+(s.oldest||'—')+'</td></tr>'; }).join('') +
-      R.debitBalances.map(function(s){ return '<tr><td>'+esc(s.name)+' <span class="chip var">△ Debit balance</span></td><td class="n">'+fmt.format(s.balance)+'</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>'; }).join('');
+      R.debitBalances.map(function(s){ return '<tr><td>'+esc(s.name)+' <span class="chip var">'+L('△ Debit balance','△ رصيد مدين')+'</span></td><td class="n">'+fmt.format(s.balance)+'</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>'; }).join('');
 
-    document.getElementById('dq').innerHTML = '<tr><th>Issue</th><th>Supplier</th><th>Invoice</th><th class="n">Amount</th></tr>' +
-      (R.dataQuality.length ? R.dataQuality.map(function(q){ return '<tr><td>'+esc(q.issue)+'</td><td>'+esc(q.row.supplier_name)+'</td><td class="mono">“'+esc(q.row.invoice_no)+'”</td><td class="n">'+fmt2.format(q.row.amount)+'</td></tr>'; }).join('') : '<tr><td colspan="4"><span class="chip ok">✓ No issues found</span></td></tr>');
+    document.getElementById('dq').innerHTML = '<tr><th>'+L('Issue','المشكلة')+'</th><th>'+L('Supplier','المورد')+'</th><th>'+L('Invoice','الفاتورة')+'</th><th class="n">'+L('Amount','المبلغ')+'</th></tr>' +
+      (R.dataQuality.length ? R.dataQuality.map(function(q){ return '<tr><td>'+esc(L(q.issue, DQ_AR[q.issue]))+'</td><td>'+esc(q.row.supplier_name)+'</td><td class="mono" dir="ltr">“'+esc(q.row.invoice_no)+'”</td><td class="n">'+fmt2.format(q.row.amount)+'</td></tr>'; }).join('') : '<tr><td colspan="4"><span class="chip ok">'+L('✓ No issues found','✓ لا توجد مشكلات')+'</span></td></tr>');
 
-    document.getElementById('brief').innerHTML = isSample ? SAMPLE_BRIEF :
-      '<p class="tag">AI brief</p><h3 style="margin-top:6px">Rules complete. The AI brief runs in Claude.</h3><p class="muted" style="margin:0">This page doesn\'t send your data anywhere, so it can\'t ask an AI model. In Claude, the financeops-assistant skill runs these same rules on your file and writes the five findings and actions.</p>';
-    document.getElementById('results').scrollIntoView({behavior:'smooth'});
+    document.getElementById('brief').innerHTML = isSample ? L(SAMPLE_BRIEF, SAMPLE_BRIEF_AR) : L(
+      '<p class="tag">AI brief</p><h3 style="margin-top:6px">Rules complete. The AI brief runs in Claude.</h3><p class="muted" style="margin:0">This page doesn\'t send your data anywhere, so it can\'t ask an AI model. In Claude, the financeops-assistant skill runs these same rules on your file and writes the five findings and actions.</p>',
+      '<p class="tag">تقرير الذكاء الاصطناعي</p><h3 style="margin-top:6px">اكتملت القواعد. تقرير الذكاء الاصطناعي يعمل داخل Claude.</h3><p class="muted" style="margin:0">هذه الصفحة لا ترسل بياناتك إلى أي مكان، لذلك لا تستطيع سؤال نموذج ذكاء اصطناعي. داخل Claude، يطبق skill باسم financeops-assistant القواعد نفسها على ملفك ويكتب الملاحظات الخمس والإجراءات.</p>');
+    if (scroll !== false) document.getElementById('results').scrollIntoView({behavior:'smooth'});
   }
+  document.addEventListener('langchange', function(){ if (last) render(last.R, last.isSample, false); });
 
   document.getElementById('run-sample').addEventListener('click', function(){
     render(APEngine.analyze(window.SAMPLE_AP, '2026-11-30'), true);
@@ -213,18 +247,18 @@
   document.getElementById('file').addEventListener('change', function(e){
     var f = e.target.files[0]; if(!f) return;
     var st = document.getElementById('status');
-    var rd = new FileReader();
-    rd.onload = function(){
+    var reader = new FileReader();
+    reader.onload = function(){
       try{
-        var rows = APEngine.parseCSV(rd.result);
+        var rows = APEngine.parseCSV(reader.result);
         var need = ['supplier_id','supplier_name','invoice_no','invoice_date','amount'];
         var miss = need.filter(function(c){ return !rows.length || !(c in rows[0]); });
-        if(miss.length){ st.textContent = 'Missing columns: '+miss.join(', ')+'. Use the template headers.'; st.style.color='var(--alert)'; return; }
-        st.textContent = f.name+': '+rows.length+' lines analysed in your browser.'; st.style.color='';
+        if(miss.length){ st.textContent = L('Missing columns: '+miss.join(', ')+'. Use the template headers.', 'أعمدة ناقصة: '+miss.join(', ')+'. استخدم عناوين القالب.'); st.style.color='var(--alert)'; return; }
+        st.textContent = L(f.name+': '+rows.length+' lines analysed in your browser.', f.name+': تم تحليل '+rows.length+' سطرًا داخل متصفحك.'); st.style.color='';
         render(APEngine.analyze(rows, dstr(new Date())), false);
-      }catch(err){ st.textContent = 'Could not read that file. Save it as CSV (comma-separated) and try again.'; st.style.color='var(--alert)'; }
+      }catch(err){ st.textContent = L('Could not read that file. Save it as CSV (comma-separated) and try again.', 'تعذّرت قراءة الملف. احفظه بصيغة CSV (مفصول بفواصل) وحاول مرة أخرى.'); st.style.color='var(--alert)'; }
     };
-    rd.readAsText(f);
+    reader.readAsText(f);
   });
 })();
 </script>

@@ -7,7 +7,7 @@
 <meta name="description" content="Finance operations professional who turns manual accounting work into one-click workflows. Accounts payable across 16 hotels; automation built with Excel VBA and AI-assisted development.">
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -20,11 +20,12 @@
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Mohamed Adel, home"><svg><use href="#mark"/></svg><div><b>Mohamed Adel</b><span>FINANCEOPS AI</span></div></a>
     <ul>
-      <li><a href="#work">Work</a></li>
-      <li><a href="assistant.html">AI Assistant</a></li>
-      <li><a href="#approach">Approach</a></li>
-      <li><a href="#about">About</a></li>
-      <li class="keep"><a href="#contact">Contact</a></li>
+      <li><a href="#work" data-i18n="nav.work">Work</a></li>
+      <li><a href="assistant.html" data-i18n="nav.assistant">AI Assistant</a></li>
+      <li><a href="#approach" data-i18n="nav.approach">Approach</a></li>
+      <li><a href="#about" data-i18n="nav.about">About</a></li>
+      <li class="keep"><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      <li class="keep"><button type="button" id="lang-toggle" class="lang-btn">عربي</button></li>
     </ul>
   </div>
 </nav>
@@ -34,43 +35,43 @@
 <header class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow">✓ Finance operations × AI automation</p>
-      <h1>Manual finance work in. One-click workflows out.</h1>
-      <p class="lead">I run accounts payable across 16 hotels and build the automation my team uses: reconciliations, tax returns, payroll and payment files. I design the workflow and build it with Excel VBA and AI-assisted development.</p>
+      <p class="eyebrow" data-i18n="hero.eyebrow">✓ Finance operations × AI automation</p>
+      <h1 data-i18n="hero.h1">Manual finance work in. One-click workflows out.</h1>
+      <p class="lead" data-i18n="hero.lead">I run accounts payable across 16 hotels and build the automation my team uses: reconciliations, tax returns, payroll and payment files. I design the workflow and build it with Excel VBA and AI-assisted development.</p>
       <div class="cta">
-        <a class="btn primary" href="#work">See the tools</a>
-        <a class="btn secondary" href="#contact">Get in touch</a>
+        <a class="btn primary" href="#work" data-i18n="hero.cta1">See the tools</a>
+        <a class="btn secondary" href="#contact" data-i18n="hero.cta2">Get in touch</a>
       </div>
     </div>
     <div class="card ledger" aria-label="Summary of automation tools built">
-      <div class="head"><span>Automation ledger</span><span>Status</span></div>
-      <div class="row"><span>Bank reconciliation</span><span class="chip ok">✓ Built</span></div>
-      <div class="row"><span>Input-VAT listing</span><span class="chip ok">✓ Built</span></div>
-      <div class="row"><span>VAT return · 16 hotels</span><span class="chip ok">✓ Built</span></div>
-      <div class="row"><span>Withholding tax</span><span class="chip ok">✓ Built</span></div>
-      <div class="row"><span>E-sign vs bank</span><span class="chip ok">✓ Built</span></div>
-      <div class="row"><span>Payroll bank files</span><span class="chip ok">✓ Built</span></div>
-      <div class="row"><span>Monthly consolidation</span><span class="chip ok">✓ Built</span></div>
-      <div class="row"><span>Supplier transfers</span><span class="chip ok">✓ Built</span></div>
-      <div class="foot"><span class="muted">Tools built</span><span class="num total">8</span></div>
+      <div class="head"><span data-i18n="ledger.head">Automation ledger</span><span data-i18n="ledger.status">Status</span></div>
+      <div class="row"><span data-i18n="ledger.t1">Bank reconciliation</span><span class="chip ok" data-i18n="chip.built">✓ Built</span></div>
+      <div class="row"><span data-i18n="ledger.t2">Input-VAT listing</span><span class="chip ok" data-i18n="chip.built">✓ Built</span></div>
+      <div class="row"><span data-i18n="ledger.t3">VAT return · 16 hotels</span><span class="chip ok" data-i18n="chip.built">✓ Built</span></div>
+      <div class="row"><span data-i18n="ledger.t4">Withholding tax</span><span class="chip ok" data-i18n="chip.built">✓ Built</span></div>
+      <div class="row"><span data-i18n="ledger.t5">E-sign vs bank</span><span class="chip ok" data-i18n="chip.built">✓ Built</span></div>
+      <div class="row"><span data-i18n="ledger.t6">Payroll bank files</span><span class="chip ok" data-i18n="chip.built">✓ Built</span></div>
+      <div class="row"><span data-i18n="ledger.t7">Monthly consolidation</span><span class="chip ok" data-i18n="chip.built">✓ Built</span></div>
+      <div class="row"><span data-i18n="ledger.t8">Supplier transfers</span><span class="chip ok" data-i18n="chip.built">✓ Built</span></div>
+      <div class="foot"><span class="muted" data-i18n="ledger.total">Tools built</span><span class="num total">8</span></div>
     </div>
   </div>
 </header>
 
 <div class="stats">
   <div class="wrap grid g4">
-    <div class="stat"><span class="num">16</span><span class="lbl">hotels in accounts payable</span></div>
-    <div class="stat"><span class="num">30</span><span class="lbl">person AP team I oversee</span></div>
-    <div class="stat"><span class="num">7</span><span class="lbl">years in finance and accounting</span></div>
-    <div class="stat"><span class="num">2023</span><span class="lbl">started in accounts payable</span></div>
+    <div class="stat"><span class="num">16</span><span class="lbl" data-i18n="stat.1">hotels in accounts payable</span></div>
+    <div class="stat"><span class="num">30</span><span class="lbl" data-i18n="stat.2">person AP team I oversee</span></div>
+    <div class="stat"><span class="num">7</span><span class="lbl" data-i18n="stat.3">years in finance and accounting</span></div>
+    <div class="stat"><span class="num">2023</span><span class="lbl" data-i18n="stat.4">started in accounts payable</span></div>
   </div>
 </div>
 
 <section id="work">
   <div class="wrap">
     <p class="ref">01 /</p>
-    <h2>Tools I've built</h2>
-    <p class="muted" style="max-width:640px">Each one solves a recurring problem from my own work. Shown without company, hotel, bank or supplier names, and without real data.</p>
+    <h2 data-i18n="work.h2">Tools I've built</h2>
+    <p class="muted" style="max-width:640px" data-i18n="work.p">Each one solves a recurring problem from my own work. Shown without company, hotel, bank or supplier names, and without real data.</p>
     <div class="grid g3" id="tool-grid" style="margin-top:28px"></div>
   </div>
 </section>
@@ -78,20 +79,20 @@
 <section id="approach">
   <div class="wrap">
     <p class="ref">02 /</p>
-    <h2>How I build</h2>
-    <p class="muted" style="max-width:640px">Speed comes second. A tool earns trust when its numbers tie to the ledger.</p>
+    <h2 data-i18n="appr.h2">How I build</h2>
+    <p class="muted" style="max-width:640px" data-i18n="appr.p">Speed comes second. A tool earns trust when its numbers tie to the ledger.</p>
     <div class="steps" style="margin-top:32px">
-      <div class="step"><h3>Map the process</h3><p>Write down how the work is really done today, including the exceptions nobody documents.</p></div>
-      <div class="step"><h3>Design the controls</h3><p>Decide what must tie, what gets flagged, and what a person must still approve.</p></div>
-      <div class="step"><h3>Build with AI</h3><p>I design the workflow and build it with AI-assisted development, then test it on a real month.</p></div>
-      <div class="step"><h3>Review by exception</h3><p>The output is a short list of what needs attention, not a wall of matched lines.</p></div>
+      <div class="step"><h3 data-i18n="step1.h">Map the process</h3><p data-i18n="step1.p">Write down how the work is really done today, including the exceptions nobody documents.</p></div>
+      <div class="step"><h3 data-i18n="step2.h">Design the controls</h3><p data-i18n="step2.p">Decide what must tie, what gets flagged, and what a person must still approve.</p></div>
+      <div class="step"><h3 data-i18n="step3.h">Build with AI</h3><p data-i18n="step3.p">I design the workflow and build it with AI-assisted development, then test it on a real month.</p></div>
+      <div class="step"><h3 data-i18n="step4.h">Review by exception</h3><p data-i18n="step4.p">The output is a short list of what needs attention, not a wall of matched lines.</p></div>
     </div>
     <a class="card" href="assistant.html" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:32px;text-decoration:none;color:var(--text);border:2px solid var(--accent)">
-      <div><p class="eyebrow">✓ Practical AI use case</p><h3 style="margin-top:6px">FinanceOps AI Assistant</h3><p class="muted small" style="margin:0">Duplicate invoices, supplier debt and aging in seconds, with an AI-written brief. Try the live demo.</p></div>
-      <span class="btn primary">Try the demo</span>
+      <div><p class="eyebrow" data-i18n="demo.eyebrow">✓ Practical AI use case</p><h3 style="margin-top:6px" data-i18n="demo.h">FinanceOps AI Assistant</h3><p class="muted small" style="margin:0" data-i18n="demo.p">Duplicate invoices, supplier debt and aging in seconds, with an AI-written brief. Try the live demo.</p></div>
+      <span class="btn primary" data-i18n="demo.btn">Try the demo</span>
     </a>
     <div class="note" style="margin-top:32px;max-width:760px">
-      <p style="margin:0"><b>How I use AI, plainly:</b> I'm a finance professional, not a software developer. I use Claude to write and debug the code. I bring the accounting logic and the controls, and I check every result against the ledger before a tool goes into use.</p>
+      <p style="margin:0" data-i18n="ai.note"><b>How I use AI, plainly:</b> I'm a finance professional, not a software developer. I use Claude to write and debug the code. I bring the accounting logic and the controls, and I check every result against the ledger before a tool goes into use.</p>
     </div>
   </div>
 </section>
@@ -101,12 +102,10 @@
     <img class="portrait" src="assets/portrait.jpg" alt="Mohamed Adel" width="220" height="275" style="width:100%;max-width:260px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;display:block">
     <div>
       <p class="ref">03 /</p>
-      <h2>About</h2>
-      <p>I'm a finance operations professional with 7 years in finance and accounting, and accounts payable work since 2023. Today I'm Cluster Chief Payable in hospitality, overseeing AP across 16 hotels with a 30-person team and working daily in an ERP system.</p>
-      <p>Running finance at that scale showed me how much time goes into matching, copying and checking. So I started building the tools myself, and I'm currently learning Python to take the next step.</p>
-      <div class="skills">
-        <span>Accounts payable</span><span>Supplier reconciliation</span><span>Bank reconciliation</span><span>VAT and withholding tax</span><span>Payroll bank files</span><span>ERP systems</span><span>Excel VBA</span><span>AI-assisted development</span><span>Python (learning)</span>
-      </div>
+      <h2 data-i18n="about.h2">About</h2>
+      <p data-i18n="about.p1">I'm a finance operations professional with 7 years in finance and accounting, and accounts payable work since 2023. Today I'm Cluster Chief Payable in hospitality, overseeing AP across 16 hotels with a 30-person team and working daily in an ERP system.</p>
+      <p data-i18n="about.p2">Running finance at that scale showed me how much time goes into matching, copying and checking. So I started building the tools myself, and I'm currently learning Python to take the next step.</p>
+      <div class="skills" data-i18n="about.skills"><span>Accounts payable</span><span>Supplier reconciliation</span><span>Bank reconciliation</span><span>VAT and withholding tax</span><span>Payroll bank files</span><span>ERP systems</span><span>Excel VBA</span><span>AI-assisted development</span><span>Python (learning)</span></div>
     </div>
   </div>
 </section>
@@ -114,11 +113,11 @@
 <section id="open">
   <div class="wrap">
     <p class="ref">04 /</p>
-    <h2>Open to</h2>
+    <h2 data-i18n="open.h2">Open to</h2>
     <div class="grid g3" style="margin-top:24px">
-      <div class="card"><h3>Finance operations leadership</h3><p class="muted small" style="margin:0">AP, finance operations or controller roles where scale and control matter.</p></div>
-      <div class="card"><h3>Finance transformation</h3><p class="muted small" style="margin:0">Finance systems, process improvement and automation roles.</p></div>
-      <div class="card"><h3>Remote automation projects</h3><p class="muted small" style="margin:0">Reconciliation, tax listing and payment-file automation for hotels and SMEs.</p></div>
+      <div class="card"><h3 data-i18n="open.1h">Finance operations leadership</h3><p class="muted small" style="margin:0" data-i18n="open.1p">AP, finance operations or controller roles where scale and control matter.</p></div>
+      <div class="card"><h3 data-i18n="open.2h">Finance transformation</h3><p class="muted small" style="margin:0" data-i18n="open.2p">Finance systems, process improvement and automation roles.</p></div>
+      <div class="card"><h3 data-i18n="open.3h">Remote automation projects</h3><p class="muted small" style="margin:0" data-i18n="open.3p">Reconciliation, tax listing and payment-file automation for hotels and SMEs.</p></div>
     </div>
   </div>
 </section>
@@ -126,10 +125,10 @@
 <section id="contact" class="contact">
   <div class="wrap">
     <p class="ref">05 /</p>
-    <h2>Let's talk</h2>
-    <p class="muted">Open to remote work. The quickest way to reach me is email or LinkedIn.</p>
+    <h2 data-i18n="contact.h2">Let's talk</h2>
+    <p class="muted" data-i18n="contact.p">Open to remote work. The quickest way to reach me is email or LinkedIn.</p>
     <p style="margin-top:20px"><a class="mail" href="mailto:muhammedd.adell@gmail.com">muhammedd.adell@gmail.com</a></p>
-    <p style="margin-top:20px"><a class="btn secondary" href="https://www.linkedin.com/in/muhammed-adel-08638a19b" target="_blank" rel="noopener">Connect on LinkedIn →</a></p>
+    <p style="margin-top:20px"><a class="btn secondary" href="https://www.linkedin.com/in/muhammed-adel-08638a19b" target="_blank" rel="noopener" data-i18n="contact.li">Connect on LinkedIn →</a></p>
   </div>
 </section>
 
@@ -138,20 +137,27 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Mohamed Adel · FinanceOps AI · <a href="https://www.linkedin.com/in/muhammed-adel-08638a19b" target="_blank" rel="noopener" style="color:var(--muted)">LinkedIn</a></span>
-    <a class="mono" href="story.html" style="color:var(--muted)">Project story: built with Claude →</a>
+    <a class="mono" href="story.html" style="color:var(--muted)" data-i18n="footer.story">Project story: built with Claude →</a>
   </div>
 </footer>
 
 <script src="js/tools.js"></script>
+<script src="js/tools-ar.js"></script>
+<script src="js/i18n-ar.js"></script>
+<script src="js/i18n.js"></script>
 <script>
 (function(){
-  var g=document.getElementById('tool-grid'); if(!g||!window.TOOLS) return;
-  g.innerHTML=TOOLS.map(function(t){
-    return '<a class="card tool" href="work.html?t='+t.slug+'">'+
-      '<p class="ref">'+t.ref+'</p><h3>'+t.title+'</h3><p>'+t.short+'</p>'+
-      '<div class="chips">'+t.chips.map(function(c){return '<span class="chip pend">'+c+'</span>';}).join('')+'</div>'+
-      '<span class="go">Read case study →</span></a>';
-  }).join('');
+  function render(){
+    var g=document.getElementById('tool-grid'); if(!g||!window.TOOLS) return;
+    g.innerHTML=TOOLS.map(function(t){
+      return '<a class="card tool" href="work.html?t='+t.slug+'">'+
+        '<p class="ref">'+t.ref+'</p><h3>'+TT(t,'title')+'</h3><p>'+TT(t,'short')+'</p>'+
+        '<div class="chips">'+TT(t,'chips').map(function(c){return '<span class="chip pend">'+c+'</span>';}).join('')+'</div>'+
+        '<span class="go">'+L('Read case study →','اقرأ دراسة الحالة ←')+'</span></a>';
+    }).join('');
+  }
+  render();
+  document.addEventListener('langchange', render);
 })();
 </script>
 </body>

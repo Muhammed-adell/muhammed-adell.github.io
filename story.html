@@ -55,6 +55,7 @@ figcaption{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:
   .nav,.toc,footer .mono{display:none}
   .doc section{padding:20px 0;break-inside:auto}
   .doc section.stage{break-before:page}
+  .doc section#s5{break-before:auto}
   .shot-frame.crop{height:300px}
   .shot-frame.phone{height:360px}
   a{color:inherit;text-decoration:none}
@@ -91,7 +92,7 @@ figcaption{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:
     <div class="facts">
       <div class="card"><span class="num">6</span><span class="lbl">stages, each reviewed and approved</span></div>
       <div class="card"><span class="num">2</span><span class="lbl">Claude Skills built and installed</span></div>
-      <div class="card"><span class="num">12</span><span class="lbl">website pages, live on GitHub Pages</span></div>
+      <div class="card"><span class="num">18</span><span class="lbl">website pages in English and Arabic, live on GitHub Pages</span></div>
       <div class="card"><span class="num">2</span><span class="lbl">bugs caught by cross-checking before publishing</span></div>
       <div class="card"><span class="num total">0</span><span class="lbl">extra cost (free tools + existing Claude Pro)</span></div>
     </div>
@@ -184,8 +185,15 @@ figcaption{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:
     <p class="ref">04 /</p>
     <h2>Personal brand website</h2>
     <div class="prose">
-      <p>Chosen structure: a homepage plus one case-study page per tool (nine in total) and an AI Assistant page, with no blog to maintain. The case studies are the strongest proof, so each one follows the same pattern: problem → inputs, tool, outputs → how it works → controls → before / after → built with → lesson. All content is anonymised.</p>
-      <p><b>Hosting:</b> GitHub Pages (free), uploaded through the browser with no command line needed. Live at <a href="https://muhammed-adell.github.io">muhammed-adell.github.io</a>.</p>
+      <p>Chosen structure: a homepage plus one case-study page per tool (nine in total) and an AI Assistant page. The case studies are the strongest proof, so each one follows the same pattern: problem → inputs, tool, outputs → how it works → controls → before / after → built with → lesson. All content is anonymised.</p>
+      <p><b>Added after launch:</b></p>
+      <ul>
+        <li><b>Arabic version:</b> one button switches the site to Arabic, right to left, in formal Arabic, with the same facts as the English text.</li>
+        <li><b>A second live demo:</b> the Cash Transfer Planner (see stage 05).</li>
+        <li><b>A templates page and four practical guides</b> (two in English, two in Arabic) that bring search traffic to my Excel templates. This supports the freelance goal.</li>
+        <li><b>Link previews:</b> every page shows a branded image and title when shared on WhatsApp or LinkedIn.</li>
+      </ul>
+      <p><b>Hosting:</b> GitHub Pages (free), uploaded through the browser with no command line needed. Live at <a href="https://muhammed-adell.github.io">muhammed-adell.github.io</a>, with a sitemap submitted to Google Search Console.</p>
     </div>
     <div class="grid g2" style="margin-top:20px;align-items:start">
       <figure><a class="shot-frame" href="assets/evidence/01-home-hero.png"><img src="assets/evidence/01-home-hero.png" alt="Homepage hero"></a><figcaption>Fig. 2 · Homepage hero with the automation ledger</figcaption></figure>
@@ -209,8 +217,9 @@ figcaption{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:
         <li><b>Live demo page:</b> the same rules in the browser, on a fictional hotel group's data, or on the visitor's own CSV without uploading it anywhere.</li>
         <li><b>What it checks:</b> supplier debt and concentration, aging, three-tier duplicate detection (Exact, Likely, Possible), debit balances and data-quality errors.</li>
       </ul>
+      <p><b>Beyond invoices: Cash Transfer Planner.</b> The same principle applied to treasury. Every hotel account must stay above a safety floor after salaries, tax and other duties. The planner finds the short accounts and suggests the fewest transfers to cover them, in a fixed priority order: same hotel in another currency, same hotel at the other bank, a sister hotel of the same company, and company to company as a last resort. The real version is an Excel VBA tool inside my treasury workbook. It only suggests, every line needs approval, and nothing is sent to a bank. A live demo on fictional data is at <a href="https://muhammed-adell.github.io/cash.html">muhammed-adell.github.io/cash.html</a>.</p>
     </div>
-    <figure style="margin-top:20px"><a class="shot-frame crop" href="assets/evidence/04-assistant-demo-results.png" style="height:560px"><img src="assets/evidence/04-assistant-demo-results.png" alt="Assistant demo results" style="object-position:0 38%"></a><figcaption>Fig. 6 · Demo results on fictional data: KPIs, aging, hotels, duplicates</figcaption></figure>
+    <figure style="margin-top:20px"><a class="shot-frame" href="assets/evidence/04-assistant-demo-results.png"><img src="assets/evidence/04b-assistant-results-crop.png" alt="Assistant demo results"></a><figcaption>Fig. 6 · Demo results on fictional data: KPIs, aging, hotels, duplicates</figcaption></figure>
     <div class="grid g2" style="margin-top:16px;align-items:start">
       <figure><a class="shot-frame" href="assets/evidence/05-ap-brief-one-page.png"><img src="assets/evidence/05-ap-brief-one-page.png" alt="One-page AP brief"></a><figcaption>Fig. 7 · One-page AP brief written by Claude</figcaption></figure>
       <div>
@@ -259,7 +268,7 @@ figcaption{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:
       <h3>Next steps</h3>
       <ul>
         <li>Measure one real time saving (bank reconciliation) and add it to the brand facts.</li>
-        <li>Publish the LinkedIn profile using the skill, and add a professional photo and CV.</li>
+        <li>Apply the LinkedIn profile drafted with the skill, and add a CV. The professional photo is already on the website.</li>
         <li>Run the assistant's Python script in a claude.ai web chat to verify it directly.</li>
         <li>Continue learning Python and rebuild one tool with it.</li>
       </ul>

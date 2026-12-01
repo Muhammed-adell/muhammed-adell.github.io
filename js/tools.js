@@ -176,5 +176,27 @@ window.TOOLS = [
     after: "One list, one print job and one upload step.",
     built: ["Excel VBA", "PDF form", "AI-assisted development (Claude)"],
     lesson: "Automate the paperwork, keep the approval human."
+  },
+  {
+    slug: "transfer-plan",
+    ref: "T-09",
+    title: "Cash coverage and transfer planning across hotels",
+    short: "Suggests the fewest transfers that bring every short hotel account back above the safety floor, in a fixed priority order.",
+    chips: ["Daily", "Multi-hotel", "Two banks"],
+    problem: "Every day, available balances are compared with salaries, VAT and other duties for each hotel in two banks. When an account will fall below the safety floor, someone has to decide where the money comes from, in which currency, and type every transfer by hand.",
+    inputs: ["Available balances from both banks", "Duties per hotel (salaries, VAT, other)", "Safety floor and exchange rates"],
+    outputs: ["Suggested transfer plan with priority and route", "Gaps that cannot be covered", "Approved lines added to the print queue"],
+    how: [
+      "Finds every hotel account whose free balance after duties is below the floor.",
+      "Covers each gap in a fixed order: the hotel's own foreign currency, then its account at the other bank, then a hotel in the same company, and only then another company.",
+      "Looks for one source that covers the whole gap to keep the number of transfers low, and never takes a source below the floor.",
+      "Rounds amounts the way the treasury sheet does: 50,000 in local currency, 5,000 in foreign currency.",
+      "One button adds the approved lines to the existing transfer list, where they are printed as usual."
+    ],
+    controls: "Nothing is sent to a bank. Every line needs a Yes before it is queued, transfers between companies are flagged as needing an invoice, and transfers between banks stay manual. Tested on real balances and on test copies with artificial shortages.",
+    before: "Transfers were worked out and typed by hand from the balance sheet each day.",
+    after: "One button suggests the plan; I review, approve and print.",
+    built: ["Excel VBA", "Existing treasury workbook", "AI-assisted development (Claude)"],
+    lesson: "Write the priority rules down first. Once they are explicit, a tool can follow them every day."
   }
 ];

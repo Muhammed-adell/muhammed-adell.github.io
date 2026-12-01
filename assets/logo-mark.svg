@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Mohamed Adel monogram">
+  <rect width="64" height="64" rx="10" fill="#1C1F23"/>
+  <g fill="none" stroke="#FAFAF7" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square">
+    <polyline points="11,35 11,14 19,26 27,14 27,35"/>
+    <polyline points="32,35 38.5,14 45,35"/>
+    <line x1="34.6" y1="28" x2="42.4" y2="28"/>
+  </g>
+  <polyline points="36,46 42,52 54,36" fill="none" stroke="#2E9B63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

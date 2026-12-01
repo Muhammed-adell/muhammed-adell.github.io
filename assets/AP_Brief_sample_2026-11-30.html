@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Brief 2026-11-30</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1C1F23;--paper:#FAFAF7;--green:#1F7A4D;--rust:#B5471B;--slate:#5F6368;--rule:#D9D6CE;--gt:#E6F2EB;--rt:#F7E9E2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 'IBM Plex Sans','Segoe UI',Arial,sans-serif}
+.page{max-width:820px;margin:0 auto;padding:36px 32px}
+.mono{font-family:'IBM Plex Mono',Consolas,monospace;font-variant-numeric:tabular-nums}
+.eyebrow{font:500 11px 'IBM Plex Mono',Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+h1{font-size:26px;font-weight:600;margin:6px 0 4px}
+.meta{color:var(--slate);font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.k{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:12px}
+.k span{display:block;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
+.k b{display:block;font:500 20px 'IBM Plex Mono',monospace;margin-top:4px}
+.k.alert b{color:var(--rust)}
+h2{font-size:15px;font-weight:600;margin:18px 0 6px;padding-top:12px;border-top:1px solid var(--rule)}
+ol{margin:0;padding-left:20px} li{margin:6px 0}
+.total{border-bottom:3px double var(--ink)}
+.foot{margin-top:22px;padding-top:10px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;color:var(--slate);font:11px 'IBM Plex Mono',monospace}
+@media print{body{background:#fff}.page{padding:0}}
+@media (max-width:640px){.kpis{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="eyebrow">✓ FinanceOps AI · Accounts payable brief</p>
+  <h1>Fictional hotel group: open payables review</h1>
+  <p class="meta mono">Report date 2026-11-30 · 284 lines · 22 suppliers · EGP · 5 hotels (sample data)</p>
+
+  <div class="kpis">
+    <div class="k"><span>Open payable</span><b class="total">10,713,773</b></div>
+    <div class="k"><span>Overdue</span><b>57.2%</b></div>
+    <div class="k alert"><span>Over 90 days</span><b>2,691,007</b></div>
+    <div class="k alert"><span>Duplicate exposure</span><b>353,612</b></div>
+  </div>
+
+  <h2>Five findings</h2>
+  <ol><li><b>EGP 353,612 at risk from 9 possible duplicates.</b> Five are exact repeats; two more (INV-1061 vs 1061, INV1121 vs INV-1121) are the kind an ERP text check misses.</li><li><b>57.2% of the gross balance is overdue.</b> EGP 2,691,007 is more than 90 days past due, including EGP 394,873 over 180 days. Items this old are usually disputed, unapproved, or paid but not matched.</li><li><b>Half the balance sits with five suppliers (50.4%).</b> Coral Coast Seafood alone is 14.5%, with EGP 1,029,442 overdue and its oldest item at 198 days.</li><li><b>One supplier owes us EGP 47,230.</b> Papyrus Printing is in a debit position after a 95,000 credit note.</li><li><b>Three entry errors weaken controls:</b> an invoice with no number (Falcon Transport), an invoice dated after the report date (Golden Crust Bakery) and an invoice number with a trailing space.</li></ol>
+
+  <h2>Recommended actions</h2>
+  <ol><li>Hold the 9 flagged invoices from the next payment run until each is confirmed.</li><li>Request statements from Coral Coast Seafood and Desert Gas Supply and reconcile them first.</li><li>Give every item over 90 days an owner and a reason code this week.</li><li>Ask Papyrus Printing to refund EGP 47,230 or offset it against new invoices.</li><li>Make invoice number mandatory, trim spaces and block future dates at entry.</li></ol>
+
+  <div class="foot"><span>Figures: rules engine · Commentary: Claude (financeops-assistant)</span><span>Details: AP_Review_2026-11-30.xlsx</span></div>
+</div>
+</body>
+</html>

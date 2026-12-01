@@ -119,7 +119,6 @@ window.I18N_AR = {
   "tpl.secure": "الدفع الآمن عبر Gumroad",
   "tpl.guidesRef": "أدلة",
   "tpl.guide3": "",
-  "tpl.guide4": "",
   "tpl.guide2": "<a href=\"attendance-leave-excel-sheet-ar.html\">كيف تتابع حضور الموظفين وإجازاتهم في إكسل ←</a>",
   "tpl.guide1": "<a href=\"expense-tracking-excel-sheet-ar.html\">كيف تتابع مصروفات وإيرادات مشروعك الصغير في إكسل ←</a>",
   "tpl.card.eyebrow": "✓ قوالب جاهزة",

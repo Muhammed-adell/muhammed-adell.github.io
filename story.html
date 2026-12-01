@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Story · Mohamed Adel</title>
+<meta name="description" content="How I built my personal brand system with Claude: brand profile, visual identity, Claude Skill, website and a working FinanceOps AI Assistant.">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.doc section{padding:56px 0}
+.doc h2{margin-bottom:12px}
+.doc .lead{font-size:19px;color:var(--muted);max-width:760px}
+.prose{max-width:760px}
+.prose ul{padding-left:20px;margin:6px 0 14px}.prose li{margin:5px 0}
+.shot-frame{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface);display:block}
+.shot-frame img{display:block;width:100%;height:auto}
+.shot-frame.crop{height:420px}
+.shot-frame.crop img{height:100%;object-fit:cover;object-position:top}
+.shot-frame.phone{max-width:240px;height:480px}
+figure{margin:0}
+figcaption{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:8px}
+.facts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));margin-top:24px}
+.facts .card{padding:16px}
+.facts .num{display:block;font-size:26px;font-weight:500}
+.facts .lbl{font-size:13px;color:var(--muted)}
+.dec{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+.dec th,.dec td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+.dec th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.dec td.n{font-family:var(--mono);text-align:right}
+.toc{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:20px}
+.toc a{display:flex;gap:10px;text-decoration:none;color:var(--text);padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.toc a span{font-family:var(--mono);color:var(--muted)}
+.toc a:hover{border-color:var(--accent)}
+.scroll{overflow-x:auto}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:12.5px}
+  .nav,.toc,footer .mono{display:none}
+  .doc section{padding:20px 0;break-inside:auto}
+  .doc section.stage{break-before:page}
+  .shot-frame.crop{height:300px}
+  .shot-frame.phone{height:360px}
+  a{color:inherit;text-decoration:none}
+  .card,.note,figure,tr{break-inside:avoid}
+  h1{font-size:30px}h2{font-size:21px}
+}
+</style>
+</head>
+<body class="doc">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mark" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#1C1F23"/><g fill="none" stroke="#FAFAF7" stroke-width="4" stroke-linecap="square"><polyline points="11,35 11,14 19,26 27,14 27,35"/><polyline points="32,35 38.5,14 45,35"/><line x1="34.6" y1="28" x2="42.4" y2="28"/></g><polyline points="36,46 42,52 54,36" fill="none" stroke="#2E9B63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Mohamed Adel, home"><svg><use href="#mark"/></svg><div><b>Mohamed Adel</b><span>FINANCEOPS AI</span></div></a>
+    <ul>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="assistant.html">AI Assistant</a></li>
+      <li><a href="story.html">Project story</a></li>
+      <li class="keep"><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<header class="case-head" style="padding-top:56px">
+  <div class="wrap">
+    <p class="eyebrow">✓ Project story · A personal brand system built with Claude</p>
+    <h1>FinanceOps AI: how I built my personal brand system with Claude</h1>
+    <p class="lead">A six-stage project to position myself at the intersection of finance operations, AI and automation, with a brand, a visual identity, a reusable Claude Skill, a live website and a working AI assistant for accounts payable.</p>
+    <p class="mono small muted" style="margin-top:16px">Mohamed Adel · Cluster Chief Payable, hospitality · December 2026 · <a href="https://muhammed-adell.github.io">muhammed-adell.github.io</a></p>
+    <div class="facts">
+      <div class="card"><span class="num">6</span><span class="lbl">stages, each reviewed and approved</span></div>
+      <div class="card"><span class="num">2</span><span class="lbl">Claude Skills built and installed</span></div>
+      <div class="card"><span class="num">11</span><span class="lbl">website pages, live on GitHub Pages</span></div>
+      <div class="card"><span class="num">2</span><span class="lbl">bugs caught by cross-checking before publishing</span></div>
+      <div class="card"><span class="num total">0</span><span class="lbl">extra cost (free tools + existing Claude Pro)</span></div>
+    </div>
+    <div class="toc">
+      <a href="#s1"><span>01</span>Brand profile</a><a href="#s2"><span>02</span>Visual design system</a><a href="#s3"><span>03</span>Custom Claude Skill</a>
+      <a href="#s4"><span>04</span>Personal brand website</a><a href="#s5"><span>05</span>FinanceOps AI Assistant</a><a href="#s6"><span>06</span>Evidence and lessons</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap prose">
+    <p class="ref">00 /</p>
+    <h2>How I worked with Claude</h2>
+    <p>I gave Claude three roles: personal-branding strategist, fintech consultant and project mentor. The rules were set at the start and held for the whole project:</p>
+    <ul>
+      <li><b>Interview first, one question at a time.</b> Every stage started with questions, not drafts.</li>
+      <li><b>No invented facts.</b> No qualifications, numbers or achievements that I didn't confirm. Missing facts became visible placeholders.</li>
+      <li><b>Options before decisions.</b> Each key choice was shown as two to four options with a recommendation and its reasoning.</li>
+      <li><b>Approval gates.</b> No stage started until I approved the previous one.</li>
+      <li><b>Free or low-cost tools only.</b></li>
+    </ul>
+  </div>
+</section>
+
+<section id="s1" class="stage">
+  <div class="wrap">
+    <p class="ref">01 /</p>
+    <h2>Brand profile</h2>
+    <div class="prose">
+      <p>Eight interview questions covered ambition, proof, scope, strengths, technical honesty and voice. Three goals came out (move up, move across into finance transformation, remote freelance work), so the brand needed one core that serves all three.</p>
+      <p><b>Decision:</b> of three possible angles (Reconciliation specialist, Finance Automation Builder, AP leader at scale), I chose <b>Finance Automation Builder</b> as the lead identity, with AP at scale as credibility and reconciliation and control as proof of accuracy. It is the only angle that serves all three goals, and the rarest.</p>
+      <div class="note" style="margin:18px 0"><p style="margin:0"><b>Core idea:</b> “I don't build automation as a hobby. I build it because I run AP at scale and needed it.”</p></div>
+      <p><b>Honesty decisions:</b> AI use is stated openly (“I design the workflow; I build it with AI-assisted development”). No “AI expert” or “developer” titles. Python is “learning”. No employer, hotel, bank or ERP names. Impact is described as a process change until a figure is measured.</p>
+    </div>
+    <div class="scroll"><table class="dec" style="min-width:560px">
+      <tr><th>Element</th><th>Approved</th></tr>
+      <tr><td>Positioning</td><td>Finance operations professional who turns manual accounting work into one-click workflows.</td></tr>
+      <tr><td>Headline</td><td>Finance Operations × AI Automation | AP for 16 Hotels | I build the tools my team uses</td></tr>
+      <tr><td>Audiences</td><td>Senior finance hiring managers · finance transformation hiring managers · SMEs and hotels hiring remote help</td></tr>
+      <tr><td>Voice</td><td>Calm, precise expert; practitioner for case studies. No hype words.</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section id="s2" class="stage">
+  <div class="wrap">
+    <p class="ref">02 /</p>
+    <h2>Visual design system: “Reconciled”</h2>
+    <div class="prose">
+      <p>Three directions were explored: <i>Ledger and brass</i> (private-bank premium), <i>Reconciled</i> (the accountant's desk) and <i>Control room</i> (dark tech dashboard). I chose <b>Reconciled</b> because it is distinctive (most AI portfolios look like the third option), speaks the accountant's language and doesn't overclaim “developer”.</p>
+      <p>Its signature devices come from accounting itself: the reconciliation tick ✓, status chips, aligned figures in a monospace font, ledger references (01 /) and the <span class="total">double-underlined total</span>. The logo is an MA monogram closed by the tick, drawn as geometry so it renders the same everywhere.</p>
+    </div>
+    <div class="scroll"><table class="dec" style="min-width:560px">
+      <tr><th>Token</th><th>HEX</th><th>Meaning</th></tr>
+      <tr><td>Ink</td><td class="mono">#1C1F23</td><td>Text, logo</td></tr>
+      <tr><td>Ledger paper</td><td class="mono">#FAFAF7</td><td>Background</td></tr>
+      <tr><td>Reconciled green</td><td class="mono">#1F7A4D</td><td>Primary accent, “after”, done</td></tr>
+      <tr><td>Variance rust</td><td class="mono">#B5471B</td><td>Problems, “before”; max one per screen</td></tr>
+      <tr><td>Type</td><td class="mono">IBM Plex Sans + Mono</td><td>Words + every number (free, Google Fonts)</td></tr>
+    </table></div>
+    <figure style="margin-top:20px"><a class="shot-frame crop" href="assets/evidence/06-style-guide.png"><img src="assets/evidence/06-style-guide.png" alt="Style guide page"></a><figcaption>Fig. 1 · Style guide: logo, palette, type, signature devices, components</figcaption></figure>
+  </div>
+</section>
+
+<section id="s3" class="stage">
+  <div class="wrap">
+    <p class="ref">03 /</p>
+    <h2>Custom Claude Skill: <span class="mono">mohamed-adel-brand</span></h2>
+    <div class="prose">
+      <p>Before building, I found an older brand skill from a previous experiment. It conflicted with the new brand and, more importantly, named my employer. We replaced it and kept it as an archive.</p>
+    </div>
+    <div class="scroll"><table class="dec" style="min-width:560px">
+      <tr><th></th><th>Old skill (v0)</th><th>New skill (v1)</th></tr>
+      <tr><td>Identity</td><td>AP Automation for Hotels (consulting)</td><td>Finance Automation Builder (three goals)</td></tr>
+      <tr><td>Employer</td><td>Named</td><td>Never named</td></tr>
+      <tr><td>Visuals</td><td>Teal, orange, Poppins, no logo</td><td>Reconciled palette, IBM Plex, MA tick logo</td></tr>
+      <tr><td>Facts</td><td>Inline</td><td>Single source file; gaps marked <span class="mono">[ADD: …]</span></td></tr>
+    </table></div>
+    <div class="prose" style="margin-top:16px">
+      <p><b>Structure:</b> a short <span class="mono">SKILL.md</span> with five non-negotiable rules and a pre-delivery checklist, plus reference files loaded only when needed (brand facts, writing playbooks for LinkedIn, CV, cover letters and case studies, the visual system) and assets (logos, CSS tokens).</p>
+      <p><b>Test:</b> asked for a LinkedIn post, the skill wrote it in the approved voice and left <span class="mono">[ADD: how it was prepared before]</span> instead of inventing a “before” state. That is the behaviour the rules were written for.</p>
+      <p><b>Lesson from installing:</b> the first upload failed (“invalid characters”) because Windows' zip tool writes paths with backslashes. Rebuilding the zip with forward slashes fixed it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="s4" class="stage">
+  <div class="wrap">
+    <p class="ref">04 /</p>
+    <h2>Personal brand website</h2>
+    <div class="prose">
+      <p>Chosen structure: a homepage plus one case-study page per tool (eight in total) and an AI Assistant page, with no blog to maintain. The case studies are the strongest proof, so each one follows the same pattern: problem → inputs, tool, outputs → how it works → controls → before / after → built with → lesson. All content is anonymised.</p>
+      <p><b>Hosting:</b> GitHub Pages (free), uploaded through the browser with no command line needed. Live at <a href="https://muhammed-adell.github.io">muhammed-adell.github.io</a>.</p>
+    </div>
+    <div class="grid g2" style="margin-top:20px;align-items:start">
+      <figure><a class="shot-frame" href="assets/evidence/01-home-hero.png"><img src="assets/evidence/01-home-hero.png" alt="Homepage hero"></a><figcaption>Fig. 2 · Homepage hero with the automation ledger</figcaption></figure>
+      <figure><a class="shot-frame crop" href="assets/evidence/03-case-study-withholding-tax.png"><img src="assets/evidence/03-case-study-withholding-tax.png" alt="Case study page"></a><figcaption>Fig. 3 · Case study: quarterly withholding tax</figcaption></figure>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:16px">
+      <figure><a class="shot-frame phone crop" href="assets/evidence/07-mobile-home.png"><img src="assets/evidence/07-mobile-home.png" alt="Mobile homepage"></a><figcaption>Fig. 4 · Mobile</figcaption></figure>
+      <figure><a class="shot-frame phone crop" href="assets/evidence/08-mobile-assistant.png"><img src="assets/evidence/08-mobile-assistant.png" alt="Mobile assistant"></a><figcaption>Fig. 5 · Mobile assistant</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="s5" class="stage">
+  <div class="wrap">
+    <p class="ref">05 /</p>
+    <h2>Practical AI use case: FinanceOps AI Assistant</h2>
+    <div class="prose">
+      <p><b>Principle: rules calculate, AI explains.</b> Every figure comes from fixed rules that give the same answer every time; the AI never does arithmetic. It reads the results, picks the five findings that matter, recommends actions and writes the brief.</p>
+      <ul>
+        <li><b>Claude Skill <span class="mono">financeops-assistant</span>:</b> reads an AP open-items export from any ERP, maps the columns, runs the rules, and produces an Excel review workbook (with Status, Owner and Reason columns for the team) and a one-page brief for the manager.</li>
+        <li><b>Live demo page:</b> the same rules in the browser, on a fictional hotel group's data, or on the visitor's own CSV without uploading it anywhere.</li>
+        <li><b>What it checks:</b> supplier debt and concentration, aging, three-tier duplicate detection (Exact, Likely, Possible), debit balances and data-quality errors.</li>
+      </ul>
+    </div>
+    <figure style="margin-top:20px"><a class="shot-frame crop" href="assets/evidence/04-assistant-demo-results.png" style="height:560px"><img src="assets/evidence/04-assistant-demo-results.png" alt="Assistant demo results" style="object-position:0 38%"></a><figcaption>Fig. 6 · Demo results on fictional data: KPIs, aging, hotels, duplicates</figcaption></figure>
+    <div class="grid g2" style="margin-top:16px;align-items:start">
+      <figure><a class="shot-frame" href="assets/evidence/05-ap-brief-one-page.png"><img src="assets/evidence/05-ap-brief-one-page.png" alt="One-page AP brief"></a><figcaption>Fig. 7 · One-page AP brief written by Claude</figcaption></figure>
+      <div>
+        <h3>Validation: two implementations, one answer</h3>
+        <p class="small muted">The skill was run in Claude on the sample file and compared with the website's engine.</p>
+        <table class="dec">
+          <tr><th>Figure</th><th class="n">Claude skill</th><th class="n">Website</th></tr>
+          <tr><td>Open payable</td><td class="n">10,713,773</td><td class="n">10,713,773</td></tr>
+          <tr><td>Overdue</td><td class="n">57.2%</td><td class="n">57.2%</td></tr>
+          <tr><td>Over 90 days</td><td class="n">2,691,007</td><td class="n">2,691,007</td></tr>
+          <tr><td>Duplicates</td><td class="n">9 · 353,612</td><td class="n">9 · 353,612</td></tr>
+          <tr><td>Hotel E overdue</td><td class="n">1,784,773</td><td class="n"><span class="chip var">△ 1,689,773</span></td></tr>
+        </table>
+        <p class="small" style="margin-top:10px">The EGP 95,000 gap was exactly one credit note: the website subtracted it from “overdue”, against the agreed rule. Fixed before publishing. A second check caught dates shown one day early (a time-zone display issue). Both are logged.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s6" class="stage">
+  <div class="wrap">
+    <p class="ref">06 /</p>
+    <h2>Evidence, cost and lessons</h2>
+    <div class="grid g2" style="margin-top:12px;align-items:start">
+      <div>
+        <h3>Tools and cost</h3>
+        <table class="dec">
+          <tr><td>Claude (Pro, already subscribed)</td><td class="n">0 extra</td></tr>
+          <tr><td>GitHub Pages hosting</td><td class="n">Free</td></tr>
+          <tr><td>IBM Plex fonts (Google Fonts)</td><td class="n">Free</td></tr>
+          <tr><td>Screenshots: Microsoft Edge (headless)</td><td class="n">Free</td></tr>
+          <tr><td><b>Total extra cost</b></td><td class="n"><span class="total">0</span></td></tr>
+        </table>
+      </div>
+      <div class="prose">
+        <h3>Lessons</h3>
+        <ul>
+          <li><b>Proof beats claims.</b> Eight real tools say more than any “AI-powered” headline.</li>
+          <li><b>Honesty is a positioning advantage.</b> Saying plainly how I use AI is more credible than hiding it.</li>
+          <li><b>Cross-check everything.</b> Two independent implementations caught an error a single one would have published.</li>
+          <li><b>Old material leaks.</b> An old skill still named my employer; audit what your AI tools already know about you.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="prose" style="margin-top:20px">
+      <h3>Next steps</h3>
+      <ul>
+        <li>Measure one real time saving (bank reconciliation) and add it to the brand facts.</li>
+        <li>Publish the LinkedIn profile using the skill, and add a professional photo and CV.</li>
+        <li>Run the assistant's Python script in a claude.ai web chat to verify it directly.</li>
+        <li>Continue learning Python and rebuild one tool with it.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mohamed Adel · FinanceOps AI · muhammed-adell.github.io</span>
+    <span class="mono">Built with Claude · Reconciled v1</span>
+  </div>
+</footer>
+</body>
+</html>

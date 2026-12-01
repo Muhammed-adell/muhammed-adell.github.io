@@ -149,7 +149,7 @@
   var fmt2 = new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   function pct(x){ return (x*100).toFixed(1)+'%'; }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function dstr(d){ return d ? d.toISOString().slice(0,10) : '—'; }
+  function dstr(d){ if(!d) return '—'; function p(n){return (n<10?'0':'')+n;} return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
   var SAMPLE_BRIEF = [
     '<p class="tag">AI brief · written by Claude from the results above</p>',
     '<h3 style="margin-top:6px">Five findings</h3><ol>',
@@ -209,6 +209,7 @@
   document.getElementById('run-sample').addEventListener('click', function(){
     render(APEngine.analyze(window.SAMPLE_AP, '2026-11-30'), true);
   });
+  if(location.hash==='#run-sample'){ render(APEngine.analyze(window.SAMPLE_AP, '2026-11-30'), true); }
   document.getElementById('file').addEventListener('change', function(e){
     var f = e.target.files[0]; if(!f) return;
     var st = document.getElementById('status');
@@ -220,7 +221,7 @@
         var miss = need.filter(function(c){ return !rows.length || !(c in rows[0]); });
         if(miss.length){ st.textContent = 'Missing columns: '+miss.join(', ')+'. Use the template headers.'; st.style.color='var(--alert)'; return; }
         st.textContent = f.name+': '+rows.length+' lines analysed in your browser.'; st.style.color='';
-        render(APEngine.analyze(rows, new Date().toISOString().slice(0,10)), false);
+        render(APEngine.analyze(rows, dstr(new Date())), false);
       }catch(err){ st.textContent = 'Could not read that file. Save it as CSV (comma-separated) and try again.'; st.style.color='var(--alert)'; }
     };
     rd.readAsText(f);

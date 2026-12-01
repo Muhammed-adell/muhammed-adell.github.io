@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee Attendance and Leave Tracker in Excel: A Practical Guide · Mohamed Adel</title>
+<meta name="description" content="How to track employee attendance, leave balances, late check-ins and overtime in Excel or Google Sheets, with working days that skip weekends and public holidays. Includes a ready-made template for up to 50 staff.">
+<link rel="canonical" href="https://muhammed-adell.github.io/employee-attendance-leave-tracker-excel.html">
+<link rel="alternate" hreflang="ar" href="https://muhammed-adell.github.io/attendance-leave-excel-sheet-ar.html">
+<meta property="og:title" content="Employee Attendance and Leave Tracker in Excel: A Practical Guide">
+<meta property="og:description" content="Track attendance and leave balances in a spreadsheet, plus a ready-made template.">
+<meta property="og:type" content="article">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.article{max-width:720px;margin:0 auto;padding:0 16px 56px}
+.article h2{margin:40px 0 12px}
+.article p,.article li{font-size:17px;line-height:1.75}
+.article ul,.article ol{padding-inline-start:22px}
+.article li{margin-bottom:8px}
+.cta-box{border:2px dashed var(--accent);border-radius:10px;padding:20px;background:var(--accent-tint);margin:32px 0}
+.cta-box .code{font-family:var(--mono);font-weight:500;color:var(--accent);letter-spacing:.06em}
+.cta-box .btn{margin:6px 8px 0 0}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mark" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#1C1F23"/><g fill="none" stroke="#FAFAF7" stroke-width="4" stroke-linecap="square"><polyline points="11,35 11,14 19,26 27,14 27,35"/><polyline points="32,35 38.5,14 45,35"/><line x1="34.6" y1="28" x2="42.4" y2="28"/></g><polyline points="36,46 42,52 54,36" fill="none" stroke="#2E9B63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Mohamed Adel, home"><svg><use href="#mark"/></svg><div><b>Mohamed Adel</b><span>FINANCEOPS AI</span></div></a>
+    <ul>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="templates.html">Templates</a></li>
+      <li><a href="assistant.html">AI Assistant</a></li>
+      <li class="keep"><a href="index.html#contact">Contact</a></li>
+      <li class="keep"><a class="lang-btn" href="attendance-leave-excel-sheet-ar.html" style="text-decoration:none">عربي</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<header class="case-head" style="padding-top:56px">
+  <div class="wrap">
+    <p class="eyebrow">Practical guide · HR for small businesses</p>
+    <h1>Employee attendance and leave tracker in Excel: how to set one up properly</h1>
+    <p class="lead">In many small businesses, leave is tracked on paper or in chat messages, and the argument comes at month end: how many days did someone take, and how many are left? One well-organized spreadsheet ends that argument.</p>
+  </div>
+</header>
+
+<article class="article">
+
+<p>I work in finance for a hotel group, and attendance and leave numbers always end up in payroll. Any mistake in counting days becomes a mistake in someone's salary. This guide explains how to organize attendance and leave in Excel or Google Sheets so the numbers can be trusted.</p>
+
+<h2>Three logs, not one</h2>
+<p>The most common mistake is putting everything in one table. Keep the data in three places:</p>
+<ul>
+<li><b>Employee list:</b> name, department, start date and annual leave allowance.</li>
+<li><b>Leave requests:</b> employee, leave type, start date, end date and number of days.</li>
+<li><b>Attendance log:</b> date, check-in, check-out and status (present, remote, absent).</li>
+</ul>
+<p>With this split, balances and summaries come from formulas instead of manual edits.</p>
+
+<h2>Counting leave days: don't just subtract two dates</h2>
+<p>Leave from Thursday to Sunday is not four working days if your weekend is Friday and Saturday. Use <b>NETWORKDAYS.INTL</b>: it counts working days only, lets you choose which days are the weekend, and skips a list of public holidays kept on a separate sheet.</p>
+
+<h2>Balances: entitled, used, remaining</h2>
+<p>Each employee needs three numbers per leave type: entitled, used and remaining. Decide how leave is earned, too: the full allowance at the start of the year, or a monthly accrual? Do unused days carry over? Write these rules on a settings sheet so they don't change from month to month.</p>
+
+<h2>Late check-ins and overtime</h2>
+<ul>
+<li>Set a shift start time and a grace period (for example 10 minutes). Anything after that counts as late.</li>
+<li>Hours worked = check-out minus check-in. Anything beyond the shift length is overtime.</li>
+<li>Store times as real time values, not text, so the calculations work.</li>
+</ul>
+
+<h2>A monthly summary that replaces manual checking</h2>
+<p>At month end you need, for each employee: days present, remote days, absences, leave days, late check-ins, overtime hours and attendance rate. That summary feeds payroll, so it should be calculated automatically from the logs.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li>Two overlapping leave requests for the same person that nobody notices.</li>
+<li>Forgetting to add public holidays, so days are deducted that shouldn't be.</li>
+<li>Editing balances by hand, which removes any audit trail.</li>
+<li>Typing employee names in different ways, which splits their records.</li>
+</ul>
+
+<h2>If you'd rather use a ready-made template</h2>
+<p>I built a template that applies all of the above. It is called the <b>Employee Leave &amp; Attendance Tracker</b> and works in Excel and Google Sheets:</p>
+<ul>
+<li>Leave requests with working days calculated automatically, skipping weekends and public holidays, a half-day option and an overlap check.</li>
+<li>Automatic balances per employee and leave type, with monthly or upfront accrual and carry-over.</li>
+<li>An attendance log that calculates hours, overtime and late check-ins, plus a monthly summary per employee.</li>
+<li>A leave calendar and a dashboard showing who is out today.</li>
+<li>Up to 50 staff, no macros, no subscription, and a Start Here sheet that explains setup.</li>
+</ul>
+
+<div class="cta-box">
+  <p style="margin:0 0 6px" data-promo><b>Launch offer:</b> 30% off until 15 December with code <span class="code">LAUNCH30</span> (applied automatically when you click the button).</p>
+  <a class="btn primary" href="https://muhammedadell.gumroad.com/l/jnmvaq/LAUNCH30" target="_blank" rel="noopener">Get the Leave &amp; Attendance Tracker</a>
+  <a class="btn secondary" href="templates.html">See all templates</a>
+</div>
+
+<div class="note">
+<p style="margin:0"><b>Need to track profit and expenses too?</b> The <a href="https://muhammedadell.gumroad.com/l/pauxcu/LAUNCH30" target="_blank" rel="noopener">Starter Kit</a> bundles this tracker with the Small Business Finance Tracker for $19 instead of $24.</p>
+</div>
+
+<h2>Quick answers</h2>
+<p><b>Does it handle a Friday–Saturday weekend?</b> Yes. You choose the weekend days in Settings.</p>
+<p><b>Does it work in Google Sheets?</b> Yes, and it can be shared with several users.</p>
+<p><b>What if I get stuck?</b> Email me at <a href="mailto:muhammedd.adell@gmail.com">muhammedd.adell@gmail.com</a> or reply to your purchase receipt.</p>
+
+<p class="small muted">Also read: <a href="small-business-expense-tracker-excel.html">Small business expense tracker in Excel</a> · <a href="attendance-leave-excel-sheet-ar.html">اقرأ المقال بالعربية</a></p>
+
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mohamed Adel · FinanceOps AI</span>
+    <span class="mono">Secure checkout by Gumroad</span>
+  </div>
+</footer>
+
+<script>
+(function(){ if (new Date() < new Date('2026-12-16T08:00:00Z')) return;
+  document.querySelectorAll('a[href*="/LAUNCH30"]').forEach(function(a){ a.href = a.href.replace('/LAUNCH30',''); });
+  document.querySelectorAll('[data-promo]').forEach(function(el){ el.remove(); }); })();
+</script>
+</body>
+</html>

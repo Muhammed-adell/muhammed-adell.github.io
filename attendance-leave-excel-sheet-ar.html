@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شيت إكسل للحضور والانصراف والإجازات للموظفين (دليل عملي) · محمد عادل</title>
+<meta name="description" content="كيف تتابع حضور وانصراف الموظفين وأرصدة الإجازات في شيت إكسل: الأعمدة المطلوبة، وحساب أيام العمل بدون العطلات، والتأخير والإضافي، مع قالب جاهز لحد 50 موظفًا.">
+<link rel="canonical" href="https://muhammed-adell.github.io/attendance-leave-excel-sheet-ar.html">
+<link rel="alternate" hreflang="en" href="https://muhammed-adell.github.io/employee-attendance-leave-tracker-excel.html">
+<meta property="og:title" content="شيت إكسل للحضور والانصراف والإجازات للموظفين">
+<meta property="og:description" content="دليل عملي لمتابعة الحضور وأرصدة الإجازات بإكسل، مع قالب جاهز.">
+<meta property="og:type" content="article">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.article{max-width:720px;margin:0 auto;padding:0 16px 56px}
+.article h2{margin:40px 0 12px}
+.article p,.article li{font-size:17px;line-height:1.75}
+.article ul,.article ol{padding-inline-start:22px}
+.article li{margin-bottom:8px}
+.cta-box{border:2px dashed var(--accent);border-radius:10px;padding:20px;background:var(--accent-tint);margin:32px 0}
+.cta-box .code{font-family:var(--mono);font-weight:500;color:var(--accent);letter-spacing:.06em}
+.cta-box .btn{margin:6px 0 0 8px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mark" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#1C1F23"/><g fill="none" stroke="#FAFAF7" stroke-width="4" stroke-linecap="square"><polyline points="11,35 11,14 19,26 27,14 27,35"/><polyline points="32,35 38.5,14 45,35"/><line x1="34.6" y1="28" x2="42.4" y2="28"/></g><polyline points="36,46 42,52 54,36" fill="none" stroke="#2E9B63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="محمد عادل، الرئيسية"><svg><use href="#mark"/></svg><div><b>محمد عادل</b><span>FINANCEOPS AI</span></div></a>
+    <ul>
+      <li><a href="index.html#work">الأعمال</a></li>
+      <li><a href="templates.html?lang=ar">القوالب</a></li>
+      <li><a href="assistant.html">المساعد الذكي</a></li>
+      <li class="keep"><a href="index.html#contact">تواصل</a></li>
+      <li class="keep"><a class="lang-btn" href="employee-attendance-leave-tracker-excel.html" style="text-decoration:none">EN</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<header class="case-head" style="padding-top:56px">
+  <div class="wrap">
+    <p class="eyebrow">دليل عملي · شؤون الموظفين للمشروعات الصغيرة</p>
+    <h1>شيت إكسل للحضور والانصراف والإجازات: كيف تنظّمه بدون أخطاء</h1>
+    <p class="lead">في أغلب المشروعات الصغيرة تُتابع الإجازات على الورق أو في رسائل واتساب، ثم يظهر الخلاف آخر الشهر: كم يومًا أخذ الموظف؟ وكم تبقّى له؟ شيت واحد منظّم يُنهي هذا الخلاف.</p>
+  </div>
+</header>
+
+<article class="article">
+
+<p>أعمل في المجال المالي في مجموعة فنادق، وأرى أن أرقام الحضور والإجازات تنتهي دائمًا في كشف المرتبات. لذلك أي خطأ في عدّ الأيام يتحول إلى خطأ في الراتب. هذا الدليل يشرح كيف تنظّم الحضور والإجازات في إكسل بطريقة يمكن الاعتماد عليها.</p>
+
+<h2>ثلاثة سجلات، لا سجل واحد</h2>
+<p>الخطأ الأكثر شيوعًا هو خلط كل شيء في جدول واحد. الأفضل فصل البيانات إلى:</p>
+<ul>
+<li><b>قائمة الموظفين:</b> الاسم، والقسم، وتاريخ التعيين، ورصيد الإجازة السنوي.</li>
+<li><b>سجل طلبات الإجازة:</b> الموظف، ونوع الإجازة، وتاريخ البداية والنهاية، وعدد الأيام.</li>
+<li><b>سجل الحضور:</b> التاريخ، ووقت الحضور، ووقت الانصراف، والحالة (حاضر، عن بُعد، غائب).</li>
+</ul>
+<p>بهذا الفصل تُحسب الأرصدة والملخصات بالمعادلات، بدلًا من تعديلها يدويًا.</p>
+
+<h2>عدّ أيام الإجازة: لا تحسب الفرق بين تاريخين</h2>
+<p>إجازة من الخميس إلى الأحد ليست أربعة أيام عمل إذا كانت عطلتك الجمعة والسبت. استخدم الدالة <b>NETWORKDAYS.INTL</b>: فهي تحسب أيام العمل فقط، وتسمح لك بتحديد أيام العطلة الأسبوعية، وتستبعد قائمة العطلات الرسمية التي تضعها في ورقة منفصلة.</p>
+
+<h2>الرصيد: المستحق والمستخدم والمتبقي</h2>
+<p>لكل موظف ولكل نوع إجازة ثلاثة أرقام: المستحق، والمستخدم، والمتبقي. قرّر أيضًا طريقة الاستحقاق: هل يحصل الموظف على رصيده كاملًا أول السنة، أم يستحقه شهريًا؟ وهل يُرحَّل الرصيد غير المستخدم للسنة التالية؟ اكتب هذه القواعد في ورقة الإعدادات حتى لا تتغير من شهر لآخر.</p>
+
+<h2>التأخير والإضافي</h2>
+<ul>
+<li>حدّد بداية الدوام ومهلة سماح (مثلًا 10 دقائق)، واعتبر ما بعدها تأخيرًا.</li>
+<li>ساعات العمل = الانصراف ناقص الحضور. وما زاد على ساعات الوردية يُحسب إضافيًا.</li>
+<li>احفظ الأوقات كقيم وقت حقيقية، لا كنص، حتى تعمل الحسابات.</li>
+</ul>
+
+<h2>ملخص شهري يُغني عن المراجعة اليدوية</h2>
+<p>في نهاية كل شهر تحتاج لكل موظف: أيام الحضور، والعمل عن بُعد، والغياب، والإجازات، ومرات التأخير، وساعات الإضافي، ونسبة الحضور. هذا الملخص هو ما يُرسل لكشف المرتبات، لذلك يجب أن يُحسب تلقائيًا من السجلات.</p>
+
+<h2>أخطاء شائعة</h2>
+<ul>
+<li>تسجيل إجازتين متداخلتين لنفس الموظف دون أن ينتبه أحد.</li>
+<li>نسيان إضافة العطلات الرسمية، فتُخصم أيام ليست من الرصيد.</li>
+<li>تعديل الأرصدة يدويًا، فتضيع إمكانية التتبع.</li>
+<li>كتابة أسماء الموظفين بأكثر من طريقة، فتتفرق بياناتهم.</li>
+</ul>
+
+<h2>إذا أردت قالبًا جاهزًا</h2>
+<p>بنيت قالبًا يطبّق كل ما سبق، اسمه <b>شيت متابعة الإجازات والحضور والانصراف</b>، ويعمل على Excel وجوجل شيتس:</p>
+<ul>
+<li>طلبات الإجازة مع حساب أيام العمل تلقائيًا، واستبعاد العطلة الأسبوعية والعطلات الرسمية، وخيار نصف يوم، وتنبيه للتداخل.</li>
+<li>أرصدة تلقائية لكل موظف ولكل نوع إجازة، مع استحقاق شهري أو سنوي ورصيد مرحّل.</li>
+<li>سجل حضور يحسب الساعات والإضافي والتأخير، وملخص شهري لكل موظف.</li>
+<li>تقويم للإجازات ولوحة متابعة توضح من في إجازة اليوم.</li>
+<li>لما يصل إلى 50 موظفًا، بدون ماكرو وبدون اشتراك، وفيه ورقة "ابدأ هنا" تشرح الاستخدام.</li>
+</ul>
+
+<div class="cta-box">
+  <p style="margin:0 0 6px" data-promo><b>عرض الافتتاح:</b> خصم 30% حتى 15 ديسمبر بكود <span class="code">LAUNCH30</span> (يُطبَّق تلقائيًا من الزر).</p>
+  <a class="btn primary" href="https://muhammedadell.gumroad.com/l/ikckw/LAUNCH30" target="_blank" rel="noopener">اشترِ الشيت عبر Gumroad</a>
+  <a class="btn secondary" href="templates.html?lang=ar">شاهد كل القوالب</a>
+</div>
+
+<h2>أسئلة سريعة</h2>
+<p><b>هل يناسب العطلة الأسبوعية الجمعة والسبت؟</b> نعم، تختار أيام العطلة من الإعدادات.</p>
+<p><b>هل يعمل على جوجل شيتس؟</b> نعم، ويمكن مشاركته مع أكثر من مستخدم.</p>
+<p><b>لو احتجت مساعدة؟</b> راسلني على <a href="mailto:muhammedd.adell@gmail.com">muhammedd.adell@gmail.com</a>، أو رُد على إيصال الشراء.</p>
+
+<p class="small muted">اقرأ أيضًا: <a href="expense-tracking-excel-sheet-ar.html">شيت إكسل لمتابعة المصروفات والإيرادات للمشروع الصغير</a></p>
+
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mohamed Adel · FinanceOps AI</span>
+    <span class="mono">الدفع الآمن عبر Gumroad</span>
+  </div>
+</footer>
+
+<script>
+(function(){ if (new Date() < new Date('2026-12-16T08:00:00Z')) return;
+  document.querySelectorAll('a[href*="/LAUNCH30"]').forEach(function(a){ a.href = a.href.replace('/LAUNCH30',''); });
+  document.querySelectorAll('[data-promo]').forEach(function(el){ el.remove(); }); })();
+</script>
+</body>
+</html>

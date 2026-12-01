@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Business Expense Tracker in Excel: How to Build One That Works · Mohamed Adel</title>
+<meta name="description" content="A practical guide to tracking small business income and expenses in Excel or Google Sheets: the columns you need, common mistakes, a monthly routine, and a ready-made template.">
+<link rel="canonical" href="https://muhammed-adell.github.io/small-business-expense-tracker-excel.html">
+<link rel="alternate" hreflang="ar" href="https://muhammed-adell.github.io/expense-tracking-excel-sheet-ar.html">
+<meta property="og:title" content="Small Business Expense Tracker in Excel: How to Build One That Works">
+<meta property="og:description" content="A practical guide to tracking small business finances in a spreadsheet, plus a ready-made template.">
+<meta property="og:type" content="article">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.article{max-width:720px;margin:0 auto;padding:0 16px 56px}
+.article h2{margin:40px 0 12px}
+.article p,.article li{font-size:17px;line-height:1.75}
+.article ul,.article ol{padding-inline-start:22px}
+.article li{margin-bottom:8px}
+.cta-box{border:2px dashed var(--accent);border-radius:10px;padding:20px;background:var(--accent-tint);margin:32px 0}
+.cta-box .code{font-family:var(--mono);font-weight:500;color:var(--accent);letter-spacing:.06em}
+.cta-box .btn{margin:6px 8px 0 0}
+html[dir="rtl"] .cta-box .btn{margin:6px 0 0 8px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mark" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#1C1F23"/><g fill="none" stroke="#FAFAF7" stroke-width="4" stroke-linecap="square"><polyline points="11,35 11,14 19,26 27,14 27,35"/><polyline points="32,35 38.5,14 45,35"/><line x1="34.6" y1="28" x2="42.4" y2="28"/></g><polyline points="36,46 42,52 54,36" fill="none" stroke="#2E9B63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Mohamed Adel, home"><svg><use href="#mark"/></svg><div><b>Mohamed Adel</b><span>FINANCEOPS AI</span></div></a>
+    <ul>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="templates.html">Templates</a></li>
+      <li><a href="assistant.html">AI Assistant</a></li>
+      <li class="keep"><a href="index.html#contact">Contact</a></li>
+      <li class="keep"><a class="lang-btn" href="expense-tracking-excel-sheet-ar.html" style="text-decoration:none">عربي</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<header class="case-head" style="padding-top:56px">
+  <div class="wrap">
+    <p class="eyebrow">Practical guide · Small business finance</p>
+    <h1>Small business expense tracker in Excel: how to build one that works</h1>
+    <p class="lead">Most small business owners know roughly what they sold this month. Fewer know what they actually earned. You do not need accounting software to fix that. You need a simple spreadsheet you update on a regular schedule.</p>
+  </div>
+</header>
+
+<article class="article">
+
+<p>I work in finance and manage payments for a hotel group. One pattern shows up everywhere: businesses that record costs as they happen know where they stand, and businesses that put it off find problems late. This guide covers how to track income and expenses in Excel or Google Sheets, step by step, without an accounting background.</p>
+
+<h2>Why a spreadsheet is enough to start</h2>
+<p>Accounting software is good, but it costs money, takes time to learn, and does more than a small business usually needs. A clear spreadsheet answers the questions that matter: what came in, what went out, what is left, and who still owes you. You also own the file and understand every cell in it.</p>
+
+<h2>The columns an expense log needs</h2>
+<p>Start simple. These columns cover most small businesses:</p>
+<ul>
+<li><b>Date:</b> the day you paid, not the day you remembered.</li>
+<li><b>Description:</b> a short note you will still understand in six months.</li>
+<li><b>Category:</b> rent, payroll, supplies, marketing, travel, other. Pick a short list and keep it fixed.</li>
+<li><b>Amount:</b> a number only, with no currency symbol typed into the cell, so formulas work.</li>
+<li><b>Payment method:</b> cash, transfer, card. This helps when you reconcile with a bank statement.</li>
+<li><b>Notes:</b> an invoice number or supplier name.</li>
+</ul>
+
+<h2>Income: separate what you sold from what you collected</h2>
+<p>The most common mistake I see is mixing sales with cash received. If you invoice a customer, the amount is revenue, but the money is not in your account yet. Give your income log two date columns: <b>invoice date</b> and <b>payment date</b>. An invoice with no payment date is unpaid, and that is the list you should review every week.</p>
+
+<h2>Three features that make a spreadsheet far better</h2>
+<ol>
+<li><b>SUMIFS:</b> adds up one category in one month, so you stop totaling by hand.</li>
+<li><b>Drop-down lists (Data Validation):</b> for categories, so "Travel", "travel " and "Taxi/Travel" do not become three separate lines.</li>
+<li><b>Formatted tables (Ctrl+T):</b> they grow with each new row, so your formulas do not need editing.</li>
+</ol>
+
+<h2>Profit and margin: the numbers that matter</h2>
+<p>Profit is revenue minus expenses. To compare months fairly, also calculate <b>profit margin</b>: profit divided by revenue. Sales can rise while margin falls because costs rose faster. You will only notice if you look at the percentage.</p>
+
+<h2>A simple monthly routine</h2>
+<ul>
+<li>Enter expenses at least weekly instead of saving them all for month end.</li>
+<li>Once a month, compare your totals with your bank statement or cash balance.</li>
+<li>Review unpaid invoices and follow up with late customers.</li>
+<li>Keep business and personal spending in separate accounts where you can.</li>
+<li>Back up the file somewhere other than your own computer.</li>
+</ul>
+
+<h2>Mistakes that quietly ruin the numbers</h2>
+<ul>
+<li>Typing amounts as text (like "$1,500 USD"), so formulas skip them.</li>
+<li>Skipping small recurring costs, which often add up to a large total.</li>
+<li>Changing categories every month, which makes comparisons meaningless.</li>
+<li>Relying on memory instead of receipts.</li>
+</ul>
+
+<h2>If you would rather start from a ready-made template</h2>
+<p>I built a template that applies these ideas, using the same logic I rely on at work. It is called the <b>Small Business Finance Tracker</b> and works in Excel and Google Sheets:</p>
+<ul>
+<li>12-month profit and loss with margin, and charts that update themselves.</li>
+<li>Unpaid invoice tracking.</li>
+<li>No macros and no subscription: download once and use it every month.</li>
+<li>One Settings sheet for your business name, year and currency. Setup takes five minutes.</li>
+</ul>
+
+<div class="cta-box">
+  <p style="margin:0 0 6px" data-promo><b>Launch offer:</b> 30% off until 15 December with code <span class="code">LAUNCH30</span> (applied automatically when you click the button).</p>
+  <a class="btn primary" href="https://muhammedadell.gumroad.com/l/gvcuzt/LAUNCH30" target="_blank" rel="noopener">Get the Finance Tracker on Gumroad</a>
+  <a class="btn secondary" href="templates.html">See all templates</a>
+</div>
+
+<div class="note">
+<p style="margin:0"><b>Need to manage staff leave too?</b> The <a href="https://muhammedadell.gumroad.com/l/pauxcu/LAUNCH30" target="_blank" rel="noopener">Starter Kit</a> bundles the finance tracker with the Leave &amp; Attendance Tracker for $19 instead of $24.</p>
+</div>
+
+<h2>Quick answers</h2>
+<p><b>Do I need accounting knowledge?</b> No. Record each transaction on its own row and the totals take care of themselves.</p>
+<p><b>Does it work on a phone?</b> It opens in the Excel or Google Sheets app, though entering data is easier on a computer.</p>
+<p><b>What if I get stuck?</b> Email me at <a href="mailto:muhammedd.adell@gmail.com">muhammedd.adell@gmail.com</a> or reply to your purchase receipt.</p>
+
+<p class="small muted">Prefer Arabic? <a href="expense-tracking-excel-sheet-ar.html">اقرأ المقال بالعربية</a>.</p>
+
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mohamed Adel · FinanceOps AI</span>
+    <span class="mono">Secure checkout by Gumroad</span>
+  </div>
+</footer>
+
+<script>
+(function(){ if (new Date() < new Date('2026-12-16T08:00:00Z')) return;
+  document.querySelectorAll('a[href*="/LAUNCH30"]').forEach(function(a){ a.href = a.href.replace('/LAUNCH30',''); });
+  document.querySelectorAll('[data-promo]').forEach(function(el){ el.remove(); }); })();
+</script></body>
+</html>

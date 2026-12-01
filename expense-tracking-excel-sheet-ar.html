@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شيت إكسل لمتابعة المصروفات والإيرادات للمشروع الصغير (دليل عملي) · محمد عادل</title>
+<meta name="description" content="كيف تتابع مصروفات وإيرادات مشروعك الصغير بشيت إكسل: الأعمدة المطلوبة، وأخطاء شائعة، وعادات شهرية بسيطة، مع قالب جاهز للأرباح والخسائر والفواتير غير المدفوعة.">
+<link rel="canonical" href="https://muhammed-adell.github.io/expense-tracking-excel-sheet-ar.html">
+<link rel="alternate" hreflang="en" href="https://muhammed-adell.github.io/small-business-expense-tracker-excel.html">
+<meta property="og:title" content="شيت إكسل لمتابعة المصروفات والإيرادات للمشروع الصغير">
+<meta property="og:description" content="دليل عملي لمتابعة مصروفات وإيرادات مشروعك بإكسل، مع قالب جاهز.">
+<meta property="og:type" content="article">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.article{max-width:720px;margin:0 auto;padding:0 16px 56px}
+.article h2{margin:40px 0 12px}
+.article p,.article li{font-size:17px;line-height:1.75}
+.article ul,.article ol{padding-inline-start:22px}
+.article li{margin-bottom:8px}
+.cta-box{border:2px dashed var(--accent);border-radius:10px;padding:20px;background:var(--accent-tint);margin:32px 0}
+.cta-box .code{font-family:var(--mono);font-weight:500;color:var(--accent);letter-spacing:.06em}
+.cta-box .btn{margin:6px 8px 0 0}
+html[dir="rtl"] .cta-box .btn{margin:6px 0 0 8px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mark" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#1C1F23"/><g fill="none" stroke="#FAFAF7" stroke-width="4" stroke-linecap="square"><polyline points="11,35 11,14 19,26 27,14 27,35"/><polyline points="32,35 38.5,14 45,35"/><line x1="34.6" y1="28" x2="42.4" y2="28"/></g><polyline points="36,46 42,52 54,36" fill="none" stroke="#2E9B63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="محمد عادل، الرئيسية"><svg><use href="#mark"/></svg><div><b>محمد عادل</b><span>FINANCEOPS AI</span></div></a>
+    <ul>
+      <li><a href="index.html#work">الأعمال</a></li>
+      <li><a href="templates.html?lang=ar">القوالب</a></li>
+      <li><a href="assistant.html">المساعد الذكي</a></li>
+      <li class="keep"><a href="index.html#contact">تواصل</a></li>
+      <li class="keep"><a class="lang-btn" href="small-business-expense-tracker-excel.html" style="text-decoration:none">EN</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<header class="case-head" style="padding-top:56px">
+  <div class="wrap">
+    <p class="eyebrow">دليل عملي · إدارة مالية للمشروعات الصغيرة</p>
+    <h1>شيت إكسل لمتابعة المصروفات والإيرادات: كيف تبنيه وتستخدمه صح</h1>
+    <p class="lead">أغلب أصحاب المشروعات الصغيرة يعرفون مبيعاتهم تقريبًا، لكن لا يعرفون ربحهم الفعلي آخر الشهر. الحل غالبًا ليس برنامج محاسبة مكلفًا، بل شيت بسيط يُملأ بانتظام.</p>
+  </div>
+</header>
+
+<article class="article">
+
+<p>أعمل في المجال المالي، وأراجع المدفوعات في مجموعة فنادق. القاعدة التي أراها تتكرر في كل مكان: المشروع الذي يسجّل مصروفاته أولًا بأول يعرف وضعه، والذي يؤجل التسجيل يكتشف المشكلة متأخرًا. هذا المقال يشرح كيف تتابع المصروفات والإيرادات في إكسل بطريقة عملية، حتى لو لم تدرس المحاسبة.</p>
+
+<h2>لماذا إكسل يكفي في البداية؟</h2>
+<p>برامج المحاسبة ممتازة، لكنها تحتاج اشتراكًا وتعلّمًا وإعدادًا. إذا كان مشروعك صغيرًا، فشيت واضح يغطي ما تحتاجه فعلًا: كم دخل، وكم خرج، وكم الباقي، ومن لم يسدد بعد. وميزته أنك تملكه وتفهم كل خانة فيه.</p>
+
+<h2>الأعمدة التي يحتاجها سجل المصروفات</h2>
+<p>لا تبدأ بشيت معقد. هذه الأعمدة تكفي لمعظم المشروعات:</p>
+<ul>
+<li><b>التاريخ:</b> تاريخ الدفع الفعلي، وليس تاريخ تذكّرك له.</li>
+<li><b>البند أو الوصف:</b> جملة قصيرة تفهمها بعد ستة أشهر.</li>
+<li><b>التصنيف:</b> إيجار، رواتب، مواد، تسويق، مواصلات، أخرى. اختر قائمة قصيرة وثبّتها.</li>
+<li><b>المبلغ:</b> رقم فقط، بدون كتابة العملة داخل الخانة، حتى تعمل المعادلات.</li>
+<li><b>طريقة الدفع:</b> نقدي، تحويل، بطاقة. تفيد عند مطابقة كشف البنك.</li>
+<li><b>ملاحظات:</b> رقم الفاتورة أو اسم المورّد.</li>
+</ul>
+
+<h2>سجل الإيرادات: انتبه للفرق بين المبيع والمحصّل</h2>
+<p>أكثر خطأ أراه هو خلط المبيعات بالأموال المحصّلة. إذا بعت بالآجل، فالمبلغ إيراد لكنه لم يدخل جيبك بعد. لذلك أضف للإيرادات عمودين: <b>تاريخ الفاتورة</b> و<b>تاريخ التحصيل</b>. الفاتورة بلا تاريخ تحصيل تعني أنها غير مدفوعة، وهذا ما يجب أن تراقبه كل أسبوع.</p>
+
+<h2>ثلاث معادلات تغيّر شكل الشيت</h2>
+<ol>
+<li><b>SUMIFS:</b> لجمع مصروفات تصنيف معيّن في شهر معيّن، بدل الجمع اليدوي.</li>
+<li><b>قوائم منسدلة (Data Validation):</b> للتصنيفات، حتى لا يظهر "مواصلات" و"مواصلات " و"مواصلات/تاكسي" كثلاثة بنود مختلفة.</li>
+<li><b>الجدول المنسّق (Ctrl+T):</b> يمتد تلقائيًا مع كل صف جديد، فلا تحتاج تعديل المعادلات.</li>
+</ol>
+
+<h2>الأرباح والخسائر: الرقم الذي يهمك فعلًا</h2>
+<p>الربح هو الإيرادات ناقص المصروفات. وللمقارنة بين الشهور احسب أيضًا <b>نسبة الربح</b>: الربح مقسومًا على الإيرادات. قد ترتفع مبيعاتك وتنخفض نسبة ربحك لأن التكاليف ارتفعت أسرع، ولن تلاحظ ذلك إلا إذا نظرت للنسبة.</p>
+
+<h2>عادات شهرية بسيطة</h2>
+<ul>
+<li>سجّل المصروفات أسبوعيًا على الأقل، ولا تترك الشهر كله للنهاية.</li>
+<li>طابق إجمالي الشيت مع كشف حساب البنك أو رصيد الخزنة مرة في الشهر.</li>
+<li>راجع الفواتير غير المدفوعة وتواصل مع العملاء المتأخرين.</li>
+<li>افصل حسابك الشخصي عن حساب المشروع قدر الإمكان.</li>
+<li>احتفظ بنسخة احتياطية من الملف في مكان آخر غير جهازك.</li>
+</ul>
+
+<h2>أخطاء شائعة تفسد الأرقام</h2>
+<ul>
+<li>كتابة المبالغ كنص (مثل "1,500 ج") فلا تُجمع المعادلات.</li>
+<li>عدم تسجيل المصروفات الصغيرة المتكررة، وهي غالبًا تتراكم لرقم كبير.</li>
+<li>تغيير التصنيفات كل شهر، فتفقد المقارنة معناها.</li>
+<li>الاعتماد على الذاكرة بدل الإيصالات.</li>
+</ul>
+
+<h2>إذا أردت قالبًا جاهزًا بدل بناء الشيت من الصفر</h2>
+<p>بنيت قالبًا يطبّق هذه المبادئ، وأستخدم نفس المنطق في عملي. اسمه <b>شيت متابعة المصروفات والإيرادات والأرباح</b>، وهو يعمل على Excel وجوجل شيتس:</p>
+<ul>
+<li>أرباح وخسائر 12 شهرًا مع نسبة الربح، ورسوم بيانية تتحدث تلقائيًا.</li>
+<li>متابعة الفواتير غير المدفوعة.</li>
+<li>بدون ماكرو وبدون اشتراك: تحمّله مرة وتستخدمه كل شهر.</li>
+<li>ورقة إعدادات واحدة تكتب فيها اسم مشروعك والسنة والعملة، والتجهيز يأخذ خمس دقائق.</li>
+</ul>
+
+<div class="cta-box">
+  <p style="margin:0 0 6px" data-promo><b>عرض الافتتاح:</b> خصم 30% حتى 15 ديسمبر بكود <span class="code">LAUNCH30</span> (يُطبَّق تلقائيًا من الزر).</p>
+  <a class="btn primary" href="https://muhammedadell.gumroad.com/l/zlgioc/LAUNCH30" target="_blank" rel="noopener">اشترِ الشيت عبر Gumroad</a>
+  <a class="btn secondary" href="templates.html?lang=ar">شاهد كل القوالب</a>
+</div>
+
+<div class="note">
+<p style="margin:0">القالب بالعربية. تحتاج أيضًا متابعة الإجازات والحضور؟ تجده مع قالب المالية في الحزمة المتوفرة بصفحة القوالب، وهي بالإنجليزية حاليًا.</p>
+</div>
+
+<h2>أسئلة سريعة</h2>
+<p><b>هل أحتاج خبرة محاسبية؟</b> لا. يكفي أن تسجل كل عملية في صفها، والباقي يُحسب.</p>
+<p><b>هل يعمل على الموبايل؟</b> يعمل عبر تطبيق إكسل أو جوجل شيتس، لكن الإدخال أسهل على الكمبيوتر.</p>
+<p><b>لو احتجت مساعدة؟</b> راسلني على <a href="mailto:muhammedd.adell@gmail.com">muhammedd.adell@gmail.com</a>، أو رُد على إيصال الشراء.</p>
+
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mohamed Adel · FinanceOps AI</span>
+    <span class="mono">الدفع الآمن عبر Gumroad</span>
+  </div>
+</footer>
+
+<script>
+(function(){ if (new Date() < new Date('2026-12-16T08:00:00Z')) return;
+  document.querySelectorAll('a[href*="/LAUNCH30"]').forEach(function(a){ a.href = a.href.replace('/LAUNCH30',''); });
+  document.querySelectorAll('[data-promo]').forEach(function(el){ el.remove(); }); })();
+</script></body>
+</html>

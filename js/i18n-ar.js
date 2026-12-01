@@ -118,6 +118,8 @@ window.I18N_AR = {
   "tpl.note": "<b>لماذا هي مختلفة:</b> أبني أدوات مثل هذه لعملي كل شهر، لذلك تتبع المعادلات منطقًا محاسبيًا حقيقيًا. يأتي كل قالب مع تعليمات الإعداد، وأرد على أي سؤال عبر البريد الإلكتروني.",
   "tpl.secure": "الدفع الآمن عبر Gumroad",
   "tpl.guidesRef": "أدلة",
+  "tpl.guide3": "",
+  "tpl.guide4": "",
   "tpl.guide2": "<a href=\"attendance-leave-excel-sheet-ar.html\">كيف تتابع حضور الموظفين وإجازاتهم في إكسل ←</a>",
   "tpl.guide1": "<a href=\"expense-tracking-excel-sheet-ar.html\">كيف تتابع مصروفات وإيرادات مشروعك الصغير في إكسل ←</a>",
   "tpl.card.eyebrow": "✓ قوالب جاهزة",

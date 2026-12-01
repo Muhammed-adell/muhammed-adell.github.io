@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study · Mohamed Adel</title>
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="case">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mark" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#1C1F23"/><g fill="none" stroke="#FAFAF7" stroke-width="4" stroke-linecap="square"><polyline points="11,35 11,14 19,26 27,14 27,35"/><polyline points="32,35 38.5,14 45,35"/><line x1="34.6" y1="28" x2="42.4" y2="28"/></g><polyline points="36,46 42,52 54,36" fill="none" stroke="#2E9B63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Mohamed Adel, home"><svg><use href="#mark"/></svg><div><b>Mohamed Adel</b><span>FINANCEOPS AI</span></div></a>
+    <ul>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#approach">Approach</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li class="keep"><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="case"><div class="wrap"><p class="crumb">Loading…</p></div></main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mohamed Adel · FinanceOps AI</span>
+    <span class="mono">Built with Claude · Reconciled v1</span>
+  </div>
+</footer>
+
+<script src="js/tools.js"></script>
+<script>
+(function(){
+  var slug=new URLSearchParams(location.search).get('t');
+  var i=TOOLS.findIndex(function(t){return t.slug===slug;}); if(i<0) i=0;
+  var t=TOOLS[i], prev=TOOLS[(i-1+TOOLS.length)%TOOLS.length], next=TOOLS[(i+1)%TOOLS.length];
+  document.title=t.title+' · Mohamed Adel';
+  function li(a){return a.map(function(x){return '<li>'+x+'</li>';}).join('');}
+  document.getElementById('case').innerHTML=
+  '<div class="wrap">'+
+    '<p class="crumb"><a href="index.html#work">Work</a> / '+t.ref+'</p>'+
+    '<header class="case-head"><p class="eyebrow">✓ Case study · '+t.ref+'</p><h1>'+t.title+'</h1><p class="lead">'+t.short+'</p>'+
+      '<div class="chips" style="margin-top:18px"><span class="chip ok">✓ Built</span>'+t.chips.map(function(c){return '<span class="chip pend">'+c+'</span>';}).join('')+'</div></header>'+
+    '<section><p class="ref">01 /</p><h2>The problem</h2><p style="max-width:760px">'+t.problem+'</p></section>'+
+    '<section><p class="ref">02 /</p><h2>What I built</h2>'+
+      '<div class="flow" style="margin-top:20px">'+
+        '<div class="card"><h3>Inputs</h3><ul>'+li(t.inputs)+'</ul></div><div class="arrow">→</div>'+
+        '<div class="card tool-box"><h3>The tool</h3><p style="margin:0">'+t.short+'</p></div><div class="arrow">→</div>'+
+        '<div class="card"><h3>Outputs</h3><ul>'+li(t.outputs)+'</ul></div>'+
+      '</div></section>'+
+    '<section><p class="ref">03 /</p><h2>How it works</h2><ol class="how">'+li(t.how)+'</ol></section>'+
+    '<section><p class="ref">04 /</p><h2>Controls</h2><div class="note" style="max-width:760px"><p style="margin:0">'+t.controls+'</p></div></section>'+
+    '<section><p class="ref">05 /</p><h2>What changed</h2><div class="ba" style="margin-top:20px">'+
+      '<div class="card"><span class="chip var">△ Before</span><p>'+t.before+'</p></div>'+
+      '<div class="card"><span class="chip ok">✓ After</span><p>'+t.after+'</p></div></div>'+
+      '<div class="shot" style="margin-top:16px">Screenshot placeholder: anonymised view of the tool (added in Stage 6)</div></section>'+
+    '<section><p class="ref">06 /</p><h2>Built with</h2><div class="skills">'+t.built.map(function(b){return '<span>'+b+'</span>';}).join('')+'</div></section>'+
+    '<section><p class="ref">07 /</p><p class="lesson">“'+t.lesson+'”</p></section>'+
+    '<section><div class="pager">'+
+      '<a href="work.html?t='+prev.slug+'"><span>← Previous · '+prev.ref+'</span>'+prev.title+'</a>'+
+      '<a href="work.html?t='+next.slug+'" style="text-align:right"><span>Next · '+next.ref+' →</span>'+next.title+'</a>'+
+    '</div></section>'+
+  '</div>';
+  window.scrollTo(0,0);
+})();
+</script>
+</body>
+</html>

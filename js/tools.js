@@ -180,6 +180,7 @@ window.TOOLS = [
   {
     slug: "transfer-plan",
     ref: "T-09",
+    demo: "cash.html",
     title: "Cash coverage and transfer planning across hotels",
     short: "Suggests the fewest transfers that bring every short hotel account back above the safety floor, in a fixed priority order.",
     chips: ["Daily", "Multi-hotel", "Two banks"],

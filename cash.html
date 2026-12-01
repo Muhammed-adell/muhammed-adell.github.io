@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash Transfer Planner · Mohamed Adel</title>
+<meta name="description" content="Live demo: suggests the fewest transfers that keep every hotel account above its safety floor, in a fixed priority order. Fictional data.">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px}
+.kpi .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kpi .num{display:block;font-size:26px;font-weight:500;margin-top:6px;line-height:1.15}
+.kpi .sub{font-size:13px;color:var(--muted)}
+.kpi.alert .num{color:var(--alert)}
+.kpi.good .num{color:var(--accent)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{text-align:start;padding:8px;border-bottom:1px solid var(--border);vertical-align:middle}
+.tbl th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.tbl td.n,.tbl th.n{text-align:end;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tbl input{width:120px;font-family:var(--mono);font-size:13px;text-align:end;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:#FFFBE6;color:var(--ink)}
+.scroll{overflow-x:auto}
+#accounts,#plan,#cover{min-width:640px}
+.prio{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.prio .card p{font-size:14px;color:var(--muted);margin:0}
+.prio .card h3{font-size:16px}
+@media (max-width:820px){.prio{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.prio{grid-template-columns:1fr}}
+.runbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#results{display:none}
+.lv{font-family:var(--mono);font-size:12px;font-weight:500;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.lv1,.lv3{background:var(--accent-tint);color:var(--accent)}
+.lv2{border:1px solid var(--border);color:var(--muted)}
+.lv4{background:var(--alert-tint);color:var(--alert)}
+.st{font-family:var(--mono);font-size:12px;white-space:nowrap}
+.st.short{color:var(--alert);font-weight:500}.st.low{color:#9A6B00}.st.ok{color:var(--accent)}
+.co{font-size:12px;color:var(--muted)}
+.tag{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+html[dir="rtl"] .kpi .lbl,html[dir="rtl"] .tag,html[dir="rtl"] .tbl th{letter-spacing:0;text-transform:none}
+html[dir="rtl"] .tbl td.n,html[dir="rtl"] .tbl th.n{direction:ltr;text-align:left}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mark" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#1C1F23"/><g fill="none" stroke="#FAFAF7" stroke-width="4" stroke-linecap="square"><polyline points="11,35 11,14 19,26 27,14 27,35"/><polyline points="32,35 38.5,14 45,35"/><line x1="34.6" y1="28" x2="42.4" y2="28"/></g><polyline points="36,46 42,52 54,36" fill="none" stroke="#2E9B63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Mohamed Adel, home"><svg><use href="#mark"/></svg><div><b>Mohamed Adel</b><span>FINANCEOPS AI</span></div></a>
+    <ul>
+      <li><a href="index.html#work" data-i18n="nav.work">Work</a></li>
+      <li><a href="assistant.html" data-i18n="nav.assistant">AI Assistant</a></li>
+      <li><a href="index.html#about" data-i18n="nav.about">About</a></li>
+      <li class="keep"><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
+      <li class="keep"><button type="button" id="lang-toggle" class="lang-btn">عربي</button></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<header class="case-head" style="padding-top:56px">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="cash.eyebrow">✓ Treasury demo · T-09</p>
+    <h1 data-i18n="cash.h1">Cash Transfer Planner</h1>
+    <p class="lead" data-i18n="cash.lead">Every hotel account must stay above a safety floor after salaries, VAT and other duties. The planner finds the short accounts and suggests the fewest transfers to cover them, in a fixed priority order.</p>
+    <div class="chips" style="margin-top:18px" data-i18n="cash.chips"><span class="chip ok">✓ Working demo</span><span class="chip pend">10 hotels</span><span class="chip pend">4 companies</span><span class="chip pend">2 banks</span><span class="chip pend">3 currencies</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="ref">01 /</p>
+    <h2 data-i18n="cash.s1h">Where the money comes from</h2>
+    <p class="muted" style="max-width:700px" data-i18n="cash.s1p">Each gap is covered in this order. The planner looks for one source that covers the whole gap, and never takes a source below the floor.</p>
+    <div class="prio" style="margin-top:24px">
+      <div class="card"><p class="ref">1 /</p><h3 data-i18n="cash.p1h">Same hotel, other currency</h3><p data-i18n="cash.p1p">The hotel's own USD or EUR, exchanged to local currency.</p></div>
+      <div class="card"><p class="ref">2 /</p><h3 data-i18n="cash.p2h">Same hotel, other bank</h3><p data-i18n="cash.p2p">The hotel's account at the other bank. Entered manually.</p></div>
+      <div class="card"><p class="ref">3 /</p><h3 data-i18n="cash.p3h">Same company</h3><p data-i18n="cash.p3p">A sister hotel owned by the same company.</p></div>
+      <div class="card"><p class="ref">4 /</p><h3 data-i18n="cash.p4h">Company to company</h3><p data-i18n="cash.p4p">Last resort. Flagged: needs an invoice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <p class="ref">02 /</p>
+    <h2 data-i18n="cash.s2h">Try it</h2>
+    <p class="muted" style="max-width:720px" data-i18n="cash.s2p">A fictional hotel group. Change any duty (yellow), then suggest transfers. Safety floor 500,000 · sample rates USD 50 and EUR 54.</p>
+    <div class="card" style="margin-top:16px"><div class="scroll"><table class="tbl" id="accounts"></table></div></div>
+    <div class="runbar" style="margin-top:16px">
+      <button class="btn primary" id="run" type="button" style="border:0;cursor:pointer" data-i18n="cash.run">Suggest transfers</button>
+      <button class="btn secondary" id="reset" type="button" style="cursor:pointer;background:transparent" data-i18n="cash.reset">Reset sample</button>
+    </div>
+
+    <div id="results">
+      <div class="kpis" id="kpis" style="margin-top:32px"></div>
+      <div class="card" style="margin-top:16px"><h3 data-i18n="cash.planH">Suggested transfers</h3><div class="scroll"><table class="tbl" id="plan" style="margin-top:8px"></table></div></div>
+      <div class="card" style="margin-top:16px"><h3 data-i18n="cash.coverH">Coverage before and after the plan</h3><div class="scroll"><table class="tbl" id="cover" style="margin-top:8px"></table></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="ref">03 /</p>
+    <div class="note" style="max-width:760px"><p style="margin:0" data-i18n="cash.behind"><b>Behind the demo:</b> the real version is an Excel VBA tool inside my treasury workbook, using live balances from two banks. It only suggests: every line needs approval, approved lines go to the existing print queue, and nothing is sent to a bank. This page runs the same rules on fictional data in your browser.</p></div>
+    <p style="margin-top:20px"><a href="work.html?t=transfer-plan" data-i18n="cash.case">Read the case study →</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mohamed Adel · FinanceOps AI</span>
+    <span class="mono" data-i18n="footer.fictional">All demo data is fictional</span>
+  </div>
+</footer>
+
+<script src="js/cash-engine.js"></script>
+<script src="js/i18n-ar.js"></script>
+<script src="js/i18n.js"></script>
+<script>
+(function(){
+  var fmt = new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
+  var data = JSON.parse(JSON.stringify(CashEngine.SAMPLE));
+  var COMPANY_AR = {North:'نورث', Delta:'دلتا', Oasis:'أويسيس', Atlas:'أطلس'};
+  var BANK_AR = {'Bank A':'البنك أ', 'Bank B':'البنك ب'};
+  function bank(b){ return L(b, BANK_AR[b]); }
+  function comp(c){ return L(c, COMPANY_AR[c]); }
+  function hotel(code){ for (var i=0;i<data.hotels.length;i++) if (data.hotels[i].code===code) return data.hotels[i]; }
+  var last = null;
+
+  function renderAccounts(){
+    var h = '<tr><th>'+L('Bank','البنك')+'</th><th>'+L('Hotel','الفندق')+'</th><th>'+L('Company','الشركة')+'</th><th class="n">'+L('Available EGP','المتاح جنيه')+'</th><th class="n">USD</th><th class="n">EUR</th><th class="n">'+L('Duties EGP','الالتزامات جنيه')+'</th></tr>';
+    Object.keys(data.accounts).forEach(function(b){
+      data.hotels.forEach(function(ht){
+        var a = data.accounts[b][ht.code]; if (!a) return;
+        h += '<tr><td>'+bank(b)+'</td><td>'+ht.name+'</td><td class="co">'+comp(ht.company)+'</td><td class="n">'+fmt.format(a[0])+'</td><td class="n">'+(a[1]?fmt.format(a[1]):'—')+'</td><td class="n">'+(a[2]?fmt.format(a[2]):'—')+'</td>'+
+             '<td class="n"><input type="number" step="50000" min="0" data-b="'+b+'" data-h="'+ht.code+'" value="'+a[3]+'" aria-label="'+L('Duties','الالتزامات')+' '+ht.name+'"></td></tr>';
+      });
+    });
+    document.getElementById('accounts').innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll('#accounts input'), function(inp){
+      inp.addEventListener('change', function(){ var v = parseFloat(inp.value); data.accounts[inp.dataset.b][inp.dataset.h][3] = isNaN(v) || v < 0 ? 0 : v; });
+    });
+  }
+
+  var ROUTE = {1:['Same hotel · currency exchange','نفس الفندق · تحويل عملة'], 2:['Same hotel · other bank (manual)','نفس الفندق · البنك الآخر (يدوي)'],
+               3:['Same company','نفس الشركة'], 4:['Company to company · invoice needed','بين شركتين · يحتاج فاتورة']};
+  var STATUS = {short:['Short','عجز'], low:['Low','منخفض'], ok:['OK','سليم'], none:['—','—']};
+
+  function renderResults(R, scroll){
+    last = R;
+    document.getElementById('results').style.display = 'block';
+    var k = R.kpi;
+    document.getElementById('kpis').innerHTML = [
+      [L('Accounts below floor','حسابات تحت الحد'), String(k.short), L('before the plan','قبل الخطة'), k.short ? 'alert' : 'good'],
+      [L('Total gap','إجمالي العجز'), fmt.format(k.gap), L('EGP to reach the floor','جنيه للوصول للحد'), ''],
+      [L('Transfers suggested','تحويلات مقترحة'), String(k.transfers), L('fewest possible, by priority','أقل عدد ممكن حسب الأولوية'), ''],
+      [L('Gap covered','العجز المغطى'), Math.round(k.covered*100)+'%', k.left ? L(fmt.format(k.left)+' still short', fmt.format(k.left)+' ما زالت عجزًا') : L('every account above the floor','كل الحسابات فوق الحد'), k.left ? 'alert' : 'good']
+    ].map(function(x){ return '<div class="kpi '+x[3]+'"><span class="lbl">'+x[0]+'</span><span class="num">'+x[1]+'</span><span class="sub">'+x[2]+'</span></div>'; }).join('');
+
+    var p = '<tr><th>#</th><th>'+L('Priority','الأولوية')+'</th><th>'+L('From','من')+'</th><th class="n">'+L('Amount','المبلغ')+'</th><th>'+L('To','إلى')+'</th><th class="n">'+L('EGP value','القيمة بالجنيه')+'</th><th>'+L('Route','المسار')+'</th></tr>';
+    if (!R.lines.length) p += '<tr><td colspan="7"><span class="chip ok">'+L('✓ No transfers needed','✓ لا حاجة لتحويلات')+'</span></td></tr>';
+    R.lines.forEach(function(l, i){
+      p += '<tr><td>'+(i+1)+'</td><td><span class="lv lv'+l.level+'">'+l.level+'</span></td><td>'+l.from.name+' <span class="co">'+bank(l.from.bank)+'</span></td>'+
+           '<td class="n">'+l.cur+' '+fmt.format(l.amount)+'</td><td>'+l.to.name+' <span class="co">'+bank(l.to.bank)+'</span></td><td class="n">'+fmt.format(l.egp)+'</td><td>'+L(ROUTE[l.level][0], ROUTE[l.level][1])+'</td></tr>';
+    });
+    document.getElementById('plan').innerHTML = p;
+
+    var c = '<tr><th>'+L('Bank','البنك')+'</th><th>'+L('Hotel','الفندق')+'</th><th class="n">'+L('Free before','الحر قبل')+'</th><th>'+L('Status','الحالة')+'</th><th class="n">'+L('Free after','الحر بعد')+'</th><th>'+L('Status','الحالة')+'</th></tr>';
+    R.rows.filter(function(r){ return r.sBefore !== 'none'; }).sort(function(a,b){ return b.gap - a.gap; }).forEach(function(r){
+      c += '<tr><td>'+bank(r.bank)+'</td><td>'+r.name+' <span class="co">'+comp(r.company)+'</span></td><td class="n">'+fmt.format(r.before)+'</td><td><span class="st '+r.sBefore+'">'+L(STATUS[r.sBefore][0],STATUS[r.sBefore][1])+'</span></td>'+
+           '<td class="n">'+fmt.format(r.after)+'</td><td><span class="st '+r.sAfter+'">'+L(STATUS[r.sAfter][0],STATUS[r.sAfter][1])+'</span></td></tr>';
+    });
+    document.getElementById('cover').innerHTML = c;
+    if (scroll !== false) document.getElementById('results').scrollIntoView({behavior:'smooth'});
+  }
+
+  function run(scroll){ renderResults(CashEngine.plan(data), scroll); }
+  document.getElementById('run').addEventListener('click', function(){ run(); });
+  document.getElementById('reset').addEventListener('click', function(){ data = JSON.parse(JSON.stringify(CashEngine.SAMPLE)); renderAccounts(); document.getElementById('results').style.display='none'; last = null; });
+  document.addEventListener('langchange', function(){ renderAccounts(); if (last) run(false); });
+  renderAccounts();
+  if (location.hash === '#run') run(false);
+})();
+</script>
+</body>
+</html>

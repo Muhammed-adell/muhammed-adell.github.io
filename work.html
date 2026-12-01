@@ -54,7 +54,8 @@
     '<div class="wrap">'+
       '<p class="crumb"><a href="index.html#work">'+L('Work','الأدوات')+'</a> / '+t.ref+'</p>'+
       '<header class="case-head"><p class="eyebrow">'+L('✓ Case study · ','✓ دراسة حالة · ')+t.ref+'</p><h1>'+TT(t,'title')+'</h1><p class="lead">'+TT(t,'short')+'</p>'+
-        '<div class="chips" style="margin-top:18px"><span class="chip ok">'+L('✓ Built','✓ جاهزة')+'</span>'+TT(t,'chips').map(function(c){return '<span class="chip pend">'+c+'</span>';}).join('')+'</div></header>'+
+        '<div class="chips" style="margin-top:18px"><span class="chip ok">'+L('✓ Built','✓ جاهزة')+'</span>'+TT(t,'chips').map(function(c){return '<span class="chip pend">'+c+'</span>';}).join('')+'</div>'+
+        (t.demo ? '<p style="margin-top:22px"><a class="btn primary" href="'+t.demo+'">'+L('Try the live demo','جرّب العرض الحي')+'</a></p>' : '')+'</header>'+
       '<section><p class="ref">01 /</p><h2>'+L('The problem','المشكلة')+'</h2><p style="max-width:760px">'+TT(t,'problem')+'</p></section>'+
       '<section><p class="ref">02 /</p><h2>'+L('What I built','ما الذي بنيته')+'</h2>'+
         '<div class="flow" style="margin-top:20px">'+

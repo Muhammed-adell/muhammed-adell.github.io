@@ -38,6 +38,9 @@
 .price{display:flex;align-items:baseline;gap:10px;font-family:var(--mono)}
 .price .now{font-size:24px;font-weight:500}
 .price .was{text-decoration:line-through;color:var(--muted);font-size:15px}
+.etsy-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:56px}
+.etsy-head h2{margin:0}
+.etsy .product img{aspect-ratio:4/3}
 .badge{font-family:var(--mono);font-size:12px;font-weight:500;padding:3px 9px;border-radius:6px;background:var(--alert-tint);color:var(--alert);align-self:flex-start}
 </style>
 </head>
@@ -72,10 +75,13 @@
 <section style="padding-top:0;border-top:0">
   <div class="wrap">
     <div class="promo" id="promo">
-      <div><p class="eyebrow" data-i18n="tpl.promoEye">Launch offer</p><p style="margin:4px 0 0" data-i18n="tpl.promoTxt">30% off every template until 15 December. The code is applied automatically when you click Buy.</p></div>
+      <div><p class="eyebrow" data-i18n="tpl.promoEye">Launch offer</p><p style="margin:4px 0 0" data-i18n="tpl.promoTxt">30% off every Gumroad template until 15 December. The code is applied automatically when you click Buy.</p></div>
       <span class="code">LAUNCH30</span>
     </div>
     <div class="products" id="products"></div>
+    <div class="etsy-head"><div><p class="eyebrow" data-i18n="tpl.etsyEye">Also on Etsy</p><h2 style="margin-top:6px" data-i18n="tpl.etsyH">More finance templates</h2></div><a href="https://www.etsy.com/shop/SmartTrackerDesigns" target="_blank" rel="noopener" data-i18n="tpl.etsyShop">See the full Etsy shop →</a></div>
+    <p class="muted" style="margin:8px 0 0;max-width:640px" data-i18n="tpl.etsyP">Sold through my Etsy shop. Prices are shown on Etsy in your own currency.</p>
+    <div class="products etsy" id="etsy"></div>
     <div style="margin-top:36px"><p class="ref" data-i18n="tpl.guidesRef">Guides</p><p style="margin:0" data-i18n="tpl.guide1"><a href="small-business-expense-tracker-excel.html">How to track small business income and expenses in Excel →</a></p><p style="margin:6px 0 0" data-i18n="tpl.guide2"><a href="employee-attendance-leave-tracker-excel.html">How to track employee attendance and leave in Excel →</a></p><p class="guide-extra small muted" style="margin:10px 0 0" data-i18n="tpl.guide3"><span lang="ar" dir="rtl">بالعربية: <a href="expense-tracking-excel-sheet-ar.html" hreflang="ar">متابعة المصروفات والإيرادات</a> · <a href="attendance-leave-excel-sheet-ar.html" hreflang="ar">الحضور والإجازات</a></span></p></div>
     <div class="note" style="margin-top:36px;max-width:760px"><p style="margin:0" data-i18n="tpl.note"><b>Why these are different:</b> I build tools like these for my own work every month, so the formulas follow real accounting logic. Every template comes with setup instructions, and I answer questions by email.</p></div>
   </div>
@@ -85,7 +91,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Mohamed Adel · FinanceOps AI</span>
-    <span class="mono" data-i18n="tpl.secure">Secure checkout by Gumroad</span>
+    <span class="mono" data-i18n="tpl.secure">Secure checkout by Gumroad and Etsy</span>
   </div>
 </footer>
 
@@ -126,8 +132,31 @@
         '</div></div>';
     }).join('');
   }
-  render();
-  document.addEventListener('langchange', render);
+  var ETSY = [
+    { name:'Hotel Daily Flash Report', img:'https://i.etsystatic.com/69375361/r/il/22b471/8982577644/il_570xN.8982577644_pdf7.jpg', url:'https://www.etsy.com/listing/4632483854/hotel-daily-flash-report-excel-template',
+      desc:['Excel template for small hotels: occupancy, ADR and RevPAR against budget, every day.','قالب Excel للفنادق الصغيرة: الإشغال ومتوسط سعر الغرفة والإيراد لكل غرفة متاحة مقابل الموازنة، يوميًا.'], tag:['Hotels','فنادق'] },
+    { name:'Budget Tracker 2027', img:'https://i.etsystatic.com/69375361/r/il/cc9f59/9030483487/il_570xN.9030483487_hdhk.jpg', url:'https://www.etsy.com/listing/4632490439/budget-tracker-2027-excel-google-sheets',
+      desc:['Excel and Google Sheets: monthly budget, savings goals and an expense dashboard.','Excel وجوجل شيتس: الميزانية الشهرية وأهداف الادخار ولوحة للمصروفات.'], tag:['Budget','ميزانية'] },
+    { name:'IFTA Fuel Tax Tracker', img:'https://i.etsystatic.com/69375361/r/il/7628e1/8982341116/il_570xN.8982341116_k9jy.jpg', url:'https://www.etsy.com/listing/4632286065/ifta-fuel-tax-tracker-excel-google',
+      desc:['Excel and Google Sheets: quarterly fuel tax records for owner-operators.','Excel وجوجل شيتس: سجل ضريبة الوقود الربع سنوية لأصحاب الشاحنات.'], tag:['Tax','ضرائب'] },
+    { name:'Owner Operator Settlement Tracker', img:'https://i.etsystatic.com/69375361/r/il/75c8dd/8982336122/il_570xN.8982336122_7c6p.jpg', url:'https://www.etsy.com/listing/4632297565/owner-operator-settlement-tracker-excel',
+      desc:['Excel and Google Sheets: trucking pay and deductions, settlement by settlement.','Excel وجوجل شيتس: مستحقات النقل والخصومات، تسوية بتسوية.'], tag:['Settlements','تسويات'] },
+    { name:'Trucking Cost Per Mile Calculator', img:'https://i.etsystatic.com/69375361/r/il/56cbe3/9028594503/il_570xN.9028594503_a4pz.jpg', url:'https://www.etsy.com/listing/4632241399/trucking-cost-per-mile-calculator-notion',
+      desc:['Notion template: what each mile really costs an owner-operator.','قالب Notion: التكلفة الفعلية لكل ميل لصاحب الشاحنة.'], tag:['Costing','تكاليف'] }
+  ];
+  function renderEtsy(){
+    var ar = window.LANG === 'ar';
+    document.getElementById('etsy').innerHTML = ETSY.map(function(e){
+      return '<div class="card product"><img src="'+e.img+'" alt="'+e.name+'" loading="lazy"><div class="body">'+
+        '<span class="chip pend" style="align-self:flex-start">'+L(e.tag[0],e.tag[1])+'</span>'+
+        '<h3>'+e.name+'</h3><p>'+L(e.desc[0],e.desc[1])+'</p>'+
+        '<a class="btn secondary" style="text-align:center" href="'+e.url+'" target="_blank" rel="noopener">'+L('View on Etsy','شاهد على Etsy')+'</a>'+
+        (ar ? '<p class="small" style="flex:0">الملفات بالإنجليزية</p>' : '')+
+        '</div></div>';
+    }).join('');
+  }
+  render(); renderEtsy();
+  document.addEventListener('langchange', function(){ render(); renderEtsy(); });
 })();
 </script>
 </body>
